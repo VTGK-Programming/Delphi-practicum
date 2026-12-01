@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практикум по Delphi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm lab workbook used at the computer
+   IDEA the Delphi practicum: theory pages, IDE code listings and real Windows form windows
+   PICTURE home: two course routes of lab stations; lab pages: live mock-ups of the Delphi forms that replay input → click → result
+   COLOUR neutral white and grey, standard Windows/IDE blue as the single accent, green for done
+   TYPE Inter throughout (display weights 700–800) + JetBrains Mono for code
+   LAYOUT sidebar of courses and labs + reading column; phone: top bar with drawer, one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);
+--line:light-dark(#d8dee4,#2d333b);--soft:light-dark(#f6f8fa,#161b22);--side:light-dark(#f6f8fa,#12161c);
+--acc:light-dark(#0b65d8,#4c9bff);--accsoft:light-dark(#eaf2fe,#14233a);--accink:light-dark(#0a4fa8,#8dbdff);
+--ok:light-dark(#1a7f37,#4cc46a);--oksoft:light-dark(#e8f5ec,#11281a);--warn:light-dark(#9a6700,#d8a52b);
+--ed:light-dark(#fbfcfd,#13171d);--kw:light-dark(#0b2a8f,#86b0ff);--str:light-dark(#0a6ab8,#f0ae6b);--com:light-dark(#2f7d32,#7fc47f);--num:light-dark(#a1361b,#ff9c86);--dir:light-dark(#7a3fb0,#c9a0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.15;margin:0}
+code,pre{font-family:"JetBrains Mono",Consolas,monospace}
+code{font-size:.88em;background:var(--soft);border:1px solid var(--line);padding:.05em .35em;border-radius:5px;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.veil,.top{display:none}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px 24px;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:4px 6px}
+.logo{width:40px;height:40px;flex:none;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#fff;font:800 18px Inter,sans-serif}
+.brand b{display:block;font:800 16px/1.2 Inter,sans-serif}
+.brand small{color:var(--muted);font-size:13px}
+.search{position:relative;display:block}
+.search input{width:100%;font:16px Inter,sans-serif;padding:9px 12px 9px 36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.search svg{position:absolute;left:11px;top:50%;translate:0 -50%;width:16px;height:16px;stroke:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:1px}
+.grp{margin:14px 8px 4px;font-size:13px;line-height:1.35;color:var(--muted)}
+.grp b{display:block;color:var(--ink);font-size:14px}
+.nav a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;transition:background .15s}
+.nav a:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.nav a.on{background:var(--accsoft);color:var(--accink);font-weight:600}
+.nav .n{font:600 12.5px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+.nav a.on .n{color:var(--accink)}
+.nav .c{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:0 7px}
+.nav .c.full{color:var(--ok);border-color:var(--ok)}
+.sidefoot{margin-top:auto;font-size:13px;color:var(--muted);padding:12px 8px 0;border-top:1px solid var(--line)}
+main{padding-bottom:64px}
+main.enter>*{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+/* home */
+.home{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,52px) max(4vw,16px) 0}
+.home h1{font-size:clamp(32px,4.4vw,50px);max-width:18ch;text-wrap:balance;font-weight:800}
+.lead{margin:14px 0 0;max-width:62ch;font-size:17px;color:var(--muted)}
+.course{margin-top:38px;border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,2.4vw,28px) 24px;background:linear-gradient(180deg,var(--soft),var(--bg) 70%)}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.chead h2{font-size:24px}
+.chead span{color:var(--muted);font-size:15px}
+.chead .pct{margin-left:auto;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.route{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 12px}
+.route li{position:relative;padding-top:28px;animation:rise .4s ease-out both}
+.route li::before{content:"";position:absolute;left:10px;right:-12px;top:10px;border-top:2px dashed var(--line)}
+.route li::after{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-sizing:border-box}
+.route li.part::after{background:linear-gradient(90deg,var(--acc) 50%,var(--bg) 50%)}
+.route li.done::after{background:var(--ok);border-color:var(--ok)}
+.route a{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;height:100%;transition:border-color .15s,transform .15s,box-shadow .15s}
+.route a:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 16px -10px color-mix(in srgb,var(--acc) 60%,transparent)}
+.route .rn{font-size:13px;font-weight:600;color:var(--acc)}
+.route .rt{font-weight:700;font-size:14.5px;line-height:1.3;flex:1}
+.route .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.route .bar i{display:block;height:100%;background:var(--ok)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.how div{border-top:2px solid var(--acc);padding-top:12px}
+.how h3{font-size:17px;margin-bottom:6px}
+.how p{margin:0;color:var(--muted);font-size:15px}
+.reset{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;color:var(--muted);font-size:15px}
+/* lab */
+.labhead{border-bottom:1px solid var(--line);padding:34px 0 0;background:var(--soft)}
+.kick{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--muted)}
+.kick b{color:var(--acc)}
+.labhead h1{font-size:clamp(28px,3.8vw,42px);margin:8px 0 10px;text-wrap:balance;font-weight:800}
+.labhead p{margin:0;color:var(--muted);max-width:64ch}
+.prog{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.prog .bar{flex:1;max-width:260px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok);transition:width .4s ease}
+.tabs{display:flex;gap:2px;margin-top:18px;overflow-x:auto;position:sticky;top:0;background:var(--soft);z-index:5}
+.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.tabs a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+section.part{padding-top:36px}
+section.part>h2{font-size:27px;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+section.part>h2 small{font:500 15px Inter,sans-serif;color:var(--muted)}
+.prose h4{font-size:19px;margin:28px 0 10px}
+.prose p,.prose ul,.prose ol{max-width:70ch}
+.prose li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 4px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px;background:var(--soft)}
+.scroll{overflow-x:auto}
+.note{background:var(--accsoft);border-radius:10px;padding:14px 16px;margin:20px 0;font-size:15px;max-width:72ch}
+.note b{color:var(--accink)}
+.chain{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 18px}
+.chain span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-weight:600;font-size:14px;position:relative}
+.chain span:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;translate:0 -50%;color:var(--acc)}
+/* media */
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:4px 0 8px}
+.media a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:border-color .15s,transform .15s}
+.media a:hover{border-color:var(--acc);transform:translateY(-1px)}
+.media .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:#e62117;color:#fff}
+.media .ic.doc{background:var(--accsoft);color:var(--acc)}
+.media span{font-size:14px;line-height:1.35}
+.media small{display:block;color:var(--muted);font-size:12.5px}
+/* editor */
+.ed{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ed);margin:12px 0}
+.edbar{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.edbar .f{font-family:"JetBrains Mono",monospace}
+.edbar .bug{color:var(--warn);font-weight:600;font-family:Inter,sans-serif}
+.edbar button{margin-left:auto}
+pre.code{margin:0;padding:12px 0;overflow-x:auto;font-size:14px;line-height:1.6;counter-reset:ln}
+pre.code .l{display:block;padding-right:16px;white-space:pre}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:var(--muted);opacity:.55;user-select:none}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.cm{color:var(--com);font-style:italic}.nm{color:var(--num)}.dv{color:var(--dir)}
+button.btn{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 12px;min-height:34px;cursor:pointer;transition:border-color .15s}
+button.btn:hover{border-color:var(--acc)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* windows form mock-up (always light, like a screenshot) */
+.win{color-scheme:light;background:#f0f0f0;color:#000;border:1px solid #9aa4b0;border-radius:8px;overflow:hidden;max-width:520px;margin:12px 0;box-shadow:0 10px 24px -16px rgba(0,30,80,.45);font:13px/1.35 "Segoe UI",Tahoma,Inter,sans-serif}
+.win .tb{display:flex;align-items:center;gap:8px;background:#fff;padding:7px 0 7px 12px;border-bottom:1px solid #e3e3e3}
+.win .tb i{width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#e53935,#b71c1c);flex:none}
+.win .tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .tb em{font-style:normal;display:flex}
+.win .tb em u{text-decoration:none;width:40px;text-align:center;color:#333;font-size:12px}
+.win .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.wr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:center}
+.wl{color:#000}
+.we{background:#fff;border:1px solid #7a7a7a;padding:3px 6px;min-height:24px;font-family:"Segoe UI",Tahoma,Inter,sans-serif;white-space:nowrap;overflow:hidden}
+.we.err{background:#ffd6d6;border-color:#c62828}
+.we.cmb{display:flex;justify-content:space-between}
+.we.cmb::after{content:"▾";color:#555;padding-left:6px}
+.wb{display:flex;flex-wrap:wrap;gap:8px}
+.wbtn{background:#e1e1e1;border:1px solid #adadad;padding:4px 16px;min-width:88px;text-align:center;min-height:26px;font:inherit;color:#000;cursor:pointer}
+.wbtn:first-child{border-color:#0078d7;box-shadow:inset 0 0 0 1px #0078d7}
+.wbtn.press{background:#cce4f7;border-color:#005499}
+.wres{font-weight:700;font-size:14px;color:#000;min-height:19px}
+.wres.hide,.we.hide{color:transparent}
+.wt{font-weight:600}
+.wm{background:#fff;border:1px solid #7a7a7a;padding:4px 6px;font-family:Consolas,"JetBrains Mono",monospace;font-size:12.5px;white-space:pre;overflow-x:auto;min-height:60px;line-height:1.45}
+.wg{background:#fff;border:1px solid #7a7a7a;overflow-x:auto}
+.wg table{width:auto;margin:0;font:12.5px Consolas,"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.wg td{border:1px solid #d4d4d4;padding:3px 8px;min-width:44px;text-align:right;white-space:nowrap;color:#000}
+.wg td.fx{background:#f0f0f0;color:#333;text-align:center}
+.wg td.sel{background:#0078d7;color:#fff}
+.wg td.neg{background:#ffc0c0}
+.wrg{border:1px solid #c8c8c8;padding:12px 10px 8px;position:relative;margin-top:6px}
+.wrg>b{position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-weight:400}
+.wrg div{display:flex;align-items:center;gap:7px;padding:2px 0}
+.wrg i{width:13px;height:13px;border-radius:50%;border:1px solid #333;background:#fff;flex:none;display:grid;place-items:center}
+.wrg i.on::after{content:"";width:7px;height:7px;border-radius:50%;background:#000}
+.wcb{display:flex;align-items:center;gap:7px}
+.wcb i{width:13px;height:13px;border:1px solid #333;background:#fff;display:grid;place-items:center;font-size:11px;font-style:normal;line-height:1}
+.wmenu{display:flex;gap:2px;margin:-14px -16px 2px;background:#fff;border-bottom:1px solid #e3e3e3;padding:2px 6px}
+.wmenu span{padding:3px 8px}
+.wmenu span:first-child{background:#cce8ff}
+.wnav{display:flex;border:1px solid #adadad;width:max-content;max-width:100%;overflow:hidden}
+.wnav span{width:28px;height:24px;display:grid;place-items:center;background:#e1e1e1;border-right:1px solid #c4c4c4;font-size:11px}
+.wimg{background:#fff;border:1px solid #7a7a7a;height:170px;position:relative}
+.wimg svg{position:absolute;inset:0;width:100%;height:100%}
+.wclock{text-align:center;padding:6px 0}
+.wclock b{display:block;font:600 40px/1.1 "Segoe UI",Inter,sans-serif;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dash 1.8s ease-out .2s forwards}}
+@keyframes dash{to{stroke-dashoffset:0}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .6s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+.replay{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:var(--acc);background:none;border:0;padding:4px 0;cursor:pointer}
+.ex{padding:22px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0;padding-top:4px}
+.ex h3{font-size:20px}
+.ex>p{margin:6px 0 0;color:var(--muted)}
+.lbl{font:600 13px Inter,sans-serif;color:var(--muted);margin:14px 0 -4px;display:flex;gap:12px;align-items:center}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+/* tasks */
+.tgroup{font-size:18px;margin:26px 0 0;padding-top:20px;border-top:2px solid var(--ink)}
+.task{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:20px 0;border-top:1px solid var(--line)}
+.tgroup+.task{border-top:0}
+.task .no{font:800 28px/1 Inter,sans-serif;color:var(--acc);padding-top:2px;transition:color .2s}
+.task.done .no{color:var(--ok)}
+.task .tx{font-size:17px;max-width:68ch;margin:0}
+.lvl{display:inline-block;font-size:12.5px;font-weight:600;border-radius:20px;padding:1px 9px;margin-left:6px;vertical-align:2px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.task .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chk{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:38px;user-select:none;transition:border-color .2s,background .2s,color .2s}
+.chk input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.task.done .chk{border-color:var(--ok);color:var(--ok);background:var(--oksoft)}
+details.hint{margin-top:10px;max-width:68ch}
+details.hint summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;width:max-content;max-width:100%}
+details.hint div{margin-top:8px;padding:12px 14px;background:var(--accsoft);border-radius:8px;font-size:15px;animation:rise .25s ease-out}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
+.pager a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.pager a:hover{border-color:var(--acc)}
+.pager small{display:block;color:var(--muted);font-size:13px}
+.pager b{font-size:15.5px;line-height:1.3}
+.pager .nx{text-align:right;grid-column:2}
+.res{padding:16px 0;border-top:1px solid var(--line)}
+.res a{font-weight:700;font-size:16.5px;text-decoration:none}
+.res p{margin:4px 0 0;color:var(--muted);font-size:15px}
+mark{background:light-dark(#fff1a8,#5a4a10);color:inherit;border-radius:2px}
+.empty{color:var(--muted);padding:30px 0}
+@media(max-width:1100px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:30;translate:-100% 0;transition:translate .25s}
+.app.open .side{translate:0 0;box-shadow:0 0 40px rgba(0,0,0,.25)}
+.app.open .veil{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}
+.top button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.top b{font-weight:800}
+.tabs{top:61px}
+html{scroll-padding-top:120px}
+.how{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.task{grid-template-columns:minmax(0,1fr)}
+.task .no{font-size:22px}
+.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}
+.route{grid-template-columns:minmax(0,1fr);gap:10px}
+.route li{padding:0 0 0 34px}
+.route li::before{left:10px;right:auto;top:24px;bottom:-12px;border-top:0;border-left:2px dashed var(--line)}
+.route li:last-child::before{display:none}
+.route li::after{top:12px}
+.wr{grid-template-columns:minmax(0,1fr)}
+.wr{gap:3px}
+table{font-size:13.5px}th,td{padding:7px 6px}
+pre.code{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="side" id="side">
+  <a class="brand" href="#home"><span class="logo">D</span><span><b>Практикум по Delphi</b><small>Основы алгоритмизации и программирования</small></span></a>
+  <label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Поиск по заданиям и теории" autocomplete="off"></label>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidefoot">Высший техническо-гуманитарный колледж<br>Преподаватель: Парфенов С.В.</div>
+</aside>
+<div class="veil" id="veil"></div>
+<div>
+  <div class="top"><button id="menu" aria-label="Открыть меню"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>Практикум по Delphi</b></div>
+  <main id="main"><div class="wrap"><p>Загрузка…</p></div></main>
+</div>
+</div>
+<script>
+const LABS = [];
+const yt = q => ({t: q, q});
+
+/* ===================== 3 КУРС · ПМ 08.1 ===================== */
+
+LABS.push({
+id:'k3l1', course:3, num:1, rup:'1.3', title:'Типы данных, выражения, стандартные функции: линейные программы',
+short:'Первый оконный проект: Edit, Label, Button, Memo; типы данных, преобразование строк в числа, форматный вывод',
+videos:[yt('Delphi первая программа форма Edit Button Label'), yt('Delphi StrToFloat FloatToStr урок'), yt('Delphi типы данных переменные урок для начинающих')],
+docs:[{t:'TEdit — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.StdCtrls.TEdit'},{t:'TLabel — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.StdCtrls.TLabel'}],
+theory:`
+<p>Все программы курса — <b>оконные приложения</b> (VCL Forms Application). Новый проект: <i>File → New → VCL Forms Application</i> (в Delphi 7 — <i>File → New → Application</i>). Программа состоит из <b>формы</b> (окна), компонентов на ней и <b>обработчиков событий</b> — процедур, которые выполняются, например, при нажатии кнопки.</p>
+<h4>Основные компоненты (вкладка Standard)</h4>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Назначение</th><th>Главное свойство</th></tr></thead>
+<tbody>
+<tr><td><code>TLabel</code></td><td>надпись, вывод результата</td><td><code>Caption</code></td></tr>
+<tr><td><code>TEdit</code></td><td>поле ввода одной строки</td><td><code>Text</code></td></tr>
+<tr><td><code>TButton</code></td><td>кнопка; событие <code>OnClick</code></td><td><code>Caption</code></td></tr>
+<tr><td><code>TMemo</code></td><td>многострочный текст, вывод списков</td><td><code>Lines</code></td></tr>
+</tbody></table></div>
+<p>Двойной щелчок по кнопке на форме создаёт заготовку обработчика <code>Button1Click</code> — в неё и пишется код.</p>
+<h4>Типы данных</h4>
+<div class="scroll"><table>
+<thead><tr><th>Тип</th><th>Что хранит</th><th>Пример</th></tr></thead>
+<tbody>
+<tr><td><code>Integer</code></td><td>целые числа (±2 млрд)</td><td><code>k := 25;</code></td></tr>
+<tr><td><code>Real</code>, <code>Double</code></td><td>дробные числа</td><td><code>x := 7.5;</code></td></tr>
+<tr><td><code>String</code></td><td>строка текста</td><td><code>s := Edit1.Text;</code></td></tr>
+<tr><td><code>Char</code></td><td>один символ</td><td><code>c := 'A';</code></td></tr>
+<tr><td><code>Boolean</code></td><td>True / False</td><td><code>ok := CheckBox1.Checked;</code></td></tr>
+</tbody></table></div>
+<h4>Ввод и вывод через компоненты</h4>
+<p>В <code>Edit.Text</code> и <code>Label.Caption</code> хранится <b>текст</b>, поэтому числа нужно преобразовывать:</p>
+<div class="scroll"><table>
+<thead><tr><th>Функция</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>StrToInt(s)</code>, <code>StrToFloat(s)</code></td><td>строка → целое / дробное число</td></tr>
+<tr><td><code>IntToStr(n)</code>, <code>FloatToStr(x)</code></td><td>число → строка</td></tr>
+<tr><td><code>FloatToStrF(x, ffFixed, 8, 2)</code></td><td>число → строка с 2 знаками после запятой</td></tr>
+<tr><td><code>Format('%.2f кв.см', [s])</code></td><td>шаблон строки с подстановкой значений</td></tr>
+</tbody></table></div>
+@@code:conv@@
+<h4>Операции и стандартные функции</h4>
+<p><code>/</code> — деление с дробным результатом; <code>div</code> — целочисленное деление (<code>150 div 60 = 2</code>); <code>mod</code> — остаток (<code>150 mod 60 = 30</code>). Функции: <code>Sqr</code> (квадрат), <code>Sqrt</code> (корень), <code>Abs</code> (модуль), <code>Round</code> (округление), <code>Trunc</code> (целая часть), <code>Pi</code>, <code>Sin</code>, <code>Cos</code>, <code>Exp</code>, <code>Ln</code>.</p>
+<div class="note"><b>Запятая или точка?</b> В русской и казахской Windows <code>StrToFloat</code> ожидает дробную часть через <b>запятую</b>: 7,5. Ввод «7.5» вызовет ошибку. Решение — заменить точку перед преобразованием: <code>StringReplace(Edit1.Text, '.', ',', [])</code> или задать <code>DecimalSeparator := '.'</code> (в новых версиях <code>FormatSettings.DecimalSeparator</code>).</div>
+`,
+snip:{conv:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  a, b, s: Real;                       { раздел переменных }
+begin
+  a := StrToFloat(Edit1.Text);         { ввод }
+  b := StrToFloat(Edit2.Text);
+  s := a * b;                          { вычисление }
+  Label3.Caption := 'Площадь: ' +
+    FloatToStrF(s, ffFixed, 8, 2) + ' кв.см';   { вывод }
+end;`},
+examples:[
+{t:'Площадь круга', d:'Edit1 — радиус, Button1 — «Вычислить», Label2 — результат.',
+code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  r, s: Real;
+begin
+  r := StrToFloat(Edit1.Text);
+  s := Pi * Sqr(r);
+  Label2.Caption := Format('Площадь круга: %.2f кв.см', [s]);
+end;`,
+form:{t:'Площадь круга', i:[['l','Радиус (см)','5'],['b','Вычислить'],['r','Площадь круга: 78,54 кв.см']]}},
+{t:'Перевод секунд в часы, минуты и секунды', d:'div и mod разбирают величину на части.',
+code:`procedure TForm1.btnCalcClick(Sender: TObject);
+var
+  t, h, m, sec: Integer;
+begin
+  t := StrToInt(edSeconds.Text);
+  h := t div 3600;
+  m := (t mod 3600) div 60;
+  sec := t mod 60;
+  lblResult.Caption := Format('%d сек. = %d ч. %d мин. %d сек.', [t, h, m, sec]);
+end;`,
+form:{t:'Перевод времени', i:[['l','Секунды','3725'],['b','Перевести'],['r','3725 сек. = 1 ч. 2 мин. 5 сек.']]}},
+{t:'Приветствие и ShowMessage', d:'Строки складываются знаком +; ShowMessage выводит окно сообщения.',
+code:`procedure TForm1.Button1Click(Sender: TObject);
+begin
+  if Edit1.Text = '' then
+    ShowMessage('Введите имя!')
+  else
+    Label2.Caption := 'Здравствуйте, ' + Edit1.Text + '!';
+end;`,
+form:{t:'Приветствие', i:[['l','Ваше имя','Айгерим'],['b','Поздороваться'],['r','Здравствуйте, Айгерим!']]}}
+],
+tasks:[
+{t:'Создать форму, которая по нажатию кнопки выводит в Label ваше имя и фамилию, а в заголовок формы (Form1.Caption) — номер группы.', form:{t:'Моя первая программа', i:[['b','Показать'],['r','Иван Петров']]}},
+{t:'Написать программу вычисления площади параллелограмма. Длину основания и высоту вводить в Edit, результат выводить в Label.', form:{t:'Площадь параллелограмма', i:[['l','Длина (см)','9'],['l','Ширина (см)','7,5'],['b','Вычислить'],['r','Площадь параллелограмма: 67,50 кв.см']]}, hint:'S = длина × высота; вывод — FloatToStrF(s, ffFixed, 8, 2).'},
+{t:'Написать программу вычисления стоимости покупки, состоящей из нескольких тетрадей и такого же количества обложек к ним.', form:{t:'Стоимость покупки', i:[['l','Цена тетради (тг.)','2,75'],['l','Цена обложки (тг.)','0,5'],['l','Количество комплектов','7'],['b','Вычислить'],['r','Стоимость покупки: 22,75 тг.']]}, hint:'(цена тетради + цена обложки) × количество. Количество — StrToInt, цены — StrToFloat.'},
+{t:'Написать программу вычисления стоимости поездки на автомобиле на дачу и обратно. Исходные данные: расстояние до дачи (км), расход бензина на 100 км, цена литра бензина.', form:{t:'Поездка на дачу', i:[['l','Расстояние до дачи (км)','67'],['l','Расход (л на 100 км)','8,5'],['l','Цена литра (тг.)','40'],['b','Вычислить'],['r','Поездка туда и обратно: 455,60 тг.']]}, hint:'2 × расстояние / 100 × расход × цена.'},
+{t:'Написать программу вычисления дохода по вкладу. Сумма вклада, срок (дней) и годовая процентная ставка вводятся в поля формы; вывести доход и итоговую сумму.', form:{t:'Доход по вкладу', i:[['l','Сумма вклада (тг.)','2500'],['l','Срок (дней)','30'],['l','Ставка (% годовых)','20'],['b','Рассчитать'],['r','Доход: 41,10 тг.  Итого: 2541,10 тг.']]}, hint:'Доход = вклад × ставка / 100 / 365 × срок.'},
+{t:'Написать программу пересчёта временного интервала, заданного в минутах, в часы и минуты.', form:{t:'Минуты в часы', i:[['l','Интервал (мин)','150'],['b','Перевести'],['r','150 минут — это 2 ч. 30 мин.']]}, hint:'Часы — m div 60, минуты — m mod 60.'}
+]});
+
+LABS.push({
+id:'k3l2', course:3, num:2, rup:'1.6', title:'Оператор case; компоненты RadioGroup, ComboBox, CheckBox',
+short:'Ветвления if…then…else и case; выбор вариантов на форме: переключатели, списки, флажки',
+videos:[yt('Delphi оператор case урок'), yt('Delphi if then else урок'), yt('Delphi RadioGroup ComboBox CheckBox урок')],
+docs:[{t:'TRadioGroup — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.ExtCtrls.TRadioGroup'},{t:'TComboBox — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.StdCtrls.TComboBox'}],
+theory:`
+<h4>Условный оператор if</h4>
+@@code:if@@
+<ul>
+<li>Несколько операторов в ветке заключают в <code>begin … end</code>.</li>
+<li>Перед <code>else</code> точка с запятой <b>не ставится</b>.</li>
+<li>Сложные условия: <code>and</code>, <code>or</code>, <code>not</code>; каждое сравнение — в скобках: <code>(x &gt;= 1) and (x &lt;= 9)</code>.</li>
+</ul>
+<h4>Оператор выбора case</h4>
+@@code:case@@
+<p>Селектор — порядкового типа (<code>Integer</code>, <code>Char</code>); <code>String</code> и <code>Real</code> нельзя. Метки: одно значение, список <code>1, 3, 5</code> или диапазон <code>1..5</code>. Ветка <code>else</code> — для всех остальных значений.</p>
+<h4>Компоненты выбора</h4>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Вкладка</th><th>Что выбрал пользователь</th></tr></thead>
+<tbody>
+<tr><td><code>TRadioGroup</code></td><td>Standard</td><td><code>ItemIndex</code> — номер переключателя (с 0, −1 — ничего); варианты в <code>Items</code></td></tr>
+<tr><td><code>TComboBox</code></td><td>Standard</td><td><code>ItemIndex</code> или <code>Text</code>; для выбора только из списка <code>Style = csDropDownList</code></td></tr>
+<tr><td><code>TCheckBox</code></td><td>Standard</td><td><code>Checked</code> — True / False</td></tr>
+</tbody></table></div>
+<p><code>ItemIndex</code> — целое число, поэтому RadioGroup и ComboBox идеально сочетаются с <code>case</code>.</p>
+<div class="note"><b>Склонение после числа.</b> «1 рубль / 2 рубля / 5 рублей»: смотрят на <code>n mod 10</code>, но для 11–14 (<code>n mod 100</code>) всегда «рублей».</div>
+`,
+snip:{if:`if условие then
+  оператор1
+else
+  оператор2;`, case:`case RadioGroup1.ItemIndex of
+  0: r := a + b;
+  1: r := a - b;
+  2, 3: ShowMessage('Умножение или деление');
+else
+  ShowMessage('Выберите операцию');
+end;`},
+examples:[
+{t:'Калькулятор на RadioGroup', d:'Операция выбирается переключателем; case по ItemIndex; проверка деления на ноль.',
+code:`procedure TForm1.btnCalcClick(Sender: TObject);
+var
+  a, b, r: Real;
+begin
+  a := StrToFloat(Edit1.Text);
+  b := StrToFloat(Edit2.Text);
+  case rgOp.ItemIndex of
+    0: r := a + b;
+    1: r := a - b;
+    2: r := a * b;
+    3: if b = 0 then
+       begin
+         ShowMessage('Деление на ноль!');
+         Exit;
+       end
+       else r := a / b;
+  else
+    ShowMessage('Выберите операцию');
+    Exit;
+  end;
+  lblResult.Caption := 'Результат: ' + FloatToStrF(r, ffFixed, 10, 2);
+end;`,
+form:{t:'Калькулятор', i:[['l','Первое число','18'],['l','Второе число','4'],['rg','Операция',['Сложение','Вычитание','Умножение','Деление'],3],['b','Вычислить'],['r','Результат: 4,50']]}},
+{t:'Дни в месяце: ComboBox и CheckBox', d:'Месяц выбирается из списка (Items: Январь…Декабрь), флажок — високосный год.',
+code:`procedure TForm1.btnDaysClick(Sender: TObject);
+var
+  d: Integer;
+begin
+  case cbMonth.ItemIndex + 1 of
+    1, 3, 5, 7, 8, 10, 12: d := 31;
+    4, 6, 9, 11:           d := 30;
+    2: if chkLeap.Checked then d := 29 else d := 28;
+  else
+    d := 0;
+  end;
+  if d = 0 then
+    lblResult.Caption := 'Выберите месяц'
+  else
+    lblResult.Caption := 'Дней в месяце: ' + IntToStr(d);
+end;`,
+form:{t:'Дни в месяце', i:[['cmb','Месяц','Февраль'],['cb','Високосный год',true],['b','Показать'],['r','Дней в месяце: 29']]}},
+{t:'Чётное или нечётное (if)', d:'Остаток от деления на 2.',
+code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  n: Integer;
+begin
+  n := StrToInt(Edit1.Text);
+  if n mod 2 = 0 then
+    Label2.Caption := IntToStr(n) + ' — чётное'
+  else
+    Label2.Caption := IntToStr(n) + ' — нечётное';
+end;`,
+form:{t:'Чётность', i:[['l','Число','17'],['b','Проверить'],['r','17 — нечётное']]}}
+],
+groups:[{from:0, t:'Часть А. Условный оператор if'},{from:7, t:'Часть Б. Оператор case и компоненты выбора'}],
+tasks:[
+{t:'Проверить, сколько цифр в введённом числе: от 1 до 9 — одна, от 10 до 99 — две, от 100 до 999 — три.', hint:'Цепочка if … else if с условиями (n >= 10) and (n <= 99).'},
+{t:'Вычислить частное двух чисел. Если делитель равен нулю — вывести сообщение об ошибке через ShowMessage.', form:{t:'Вычисление частного', i:[['l','Делимое','12'],['l','Делитель','0'],['b','Разделить'],['r','Вы ошиблись. Делитель не должен быть равен нулю.']]}},
+{t:'Вычислить стоимость покупки с учётом скидки: 10% предоставляется, если сумма больше 1000 тг.', form:{t:'Покупка со скидкой', i:[['l','Сумма покупки','1200'],['b','Рассчитать'],['r','Скидка 10%. К оплате: 1080,00 тг.']]}},
+{t:'Тест по истории архитектуры: вопрос в Label, три варианта ответа в RadioGroup, кнопка «Ответить» сообщает, верен ли ответ.', form:{t:'Тест', i:[['t','Архитектор Исаакиевского собора:'],['rg','Варианты',['Доменико Трезини','Огюст Монферран','Карл Росси'],0],['b','Ответить'],['r','Вы ошиблись. Правильно: Огюст Монферран.']]}},
+{t:'Тренажёр умножения: программа показывает пример с двумя случайными однозначными числами, принимает ответ и выводит «Правильно!» или «Вы ошиблись» и верный результат. Кнопка «Новый пример».', form:{t:'Таблица умножения', i:[['t','Сколько будет 6 × 7?'],['l','Ответ','56'],['b','Проверить','Новый пример'],['r','Вы ошиблись. 6 × 7 = 42']]}, hint:'Randomize в FormCreate; a := Random(9) + 1; числа храните в полях формы (private-переменных), чтобы кнопка «Проверить» их видела.'},
+{t:'Стоимость разговора по телефону со скидкой 20% по субботам и воскресеньям (цена минуты 2,30 тг.). День недели выбирается в ComboBox.', form:{t:'Стоимость разговора', i:[['l','Длительность (мин)','3'],['cmb','День недели','Суббота'],['b','Рассчитать'],['r','Скидка 20%. Стоимость: 5,52 тг.']]}},
+{t:'Оптимальный вес = рост − 100. Сравнить с реальным и выдать рекомендацию: поправиться, похудеть или «вес оптимален».', form:{t:'Оптимальный вес', i:[['l','Рост (см)','170'],['l','Вес (кг)','68'],['b','Рекомендация'],['r','Вам надо поправиться на 2,00 кг.']]}},
+{t:'Номер дня недели выбирается в RadioGroup (7 вариантов) — вывести «Рабочий день», «Суббота» или «Воскресенье».', hint:'case rgDay.ItemIndex of 0..4: … 5: … 6: … end;'},
+{t:'По номеру месяца (ComboBox) вывести время года. Если ничего не выбрано — «Ошибка ввода данных».', form:{t:'Время года', i:[['cmb','Месяц','Ноябрь'],['b','Определить'],['r','Осень']]}},
+{t:'Стоимость междугороднего разговора: город выбирается в ComboBox, цена минуты зависит от города (Астана — 1,00; Алматы — 1,20; Шымкент — 1,40; Владивосток — 2,20 тг.).', form:{t:'Междугородний звонок', i:[['cmb','Город','Владивосток'],['l','Длительность (мин)','3'],['b','Рассчитать'],['r','Цена минуты 2,20 тг. Стоимость: 6,60 тг.']]}},
+{t:'После числа от 1 до 999 дописать слово «рубль» в правильной форме: 12 рублей, 21 рубль, 34 рубля.', hint:'Сначала проверка n mod 100 in [11..14], затем case n mod 10 of 1: …; 2..4: …; else ….'},
+{t:'После числа от 1 до 99 дописать слово «копейка» в правильной форме: 5 копеек, 41 копейка, 22 копейки.'},
+{t:'Вычислить дату следующего дня. День, месяц и год — в трёх Edit; учесть конец месяца и года (флажок CheckBox «Високосный год» или проверка по формуле).', form:{t:'Следующий день', i:[['l','День','31'],['l','Месяц','12'],['l','Год','1999'],['b','Завтра'],['r','С наступающим Новым годом! Завтра 1.1.2000']]}}
+]});
+
+LABS.push({
+id:'k3l3', course:3, num:3, rup:'1.9', title:'Циклические алгоритмы: суммы, произведения, табулирование функции',
+short:'Циклы for, while, repeat; накопление сумм и произведений; вывод таблиц в Memo и StringGrid',
+videos:[yt('Delphi цикл for урок'), yt('Delphi цикл while repeat until урок'), yt('Delphi Memo Lines Add вывод таблицы')],
+docs:[{t:'TMemo — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.StdCtrls.TMemo'}],
+theory:`
+<h4>Три вида циклов</h4>
+@@code:loops@@
+<div class="scroll"><table>
+<thead><tr><th></th><th>for</th><th>while</th><th>repeat … until</th></tr></thead>
+<tbody>
+<tr><td>Когда применять</td><td>число повторений известно</td><td>пока условие истинно</td><td>до тех пор, пока условие не станет истинным</td></tr>
+<tr><td>Проверка</td><td>—</td><td>перед шагом</td><td>после шага</td></tr>
+<tr><td>Минимум повторений</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Шаг</td><td>только +1 / −1 (downto)</td><td>любой, задаётся вручную</td><td>любой</td></tr>
+</tbody></table></div>
+<h4>Суммы и произведения</h4>
+<p>Сумму перед циклом обнуляют (<code>s := 0</code>), произведение делают единицей (<code>p := 1</code>). Факториал: <code>f := f * i</code>. Член ряда считают из предыдущего: для x/1!, x/3!, x/5!… знаменатель умножают на <code>(i-1)*i</code>. 13! уже не помещается в Integer — используйте <code>Int64</code> или <code>Real</code>.</p>
+<h4>Вывод результатов</h4>
+<ul>
+<li><code>Memo1.Lines.Add(строка)</code> — добавить строку; <code>Memo1.Clear</code> — очистить. Для ровных столбцов выберите моноширинный шрифт (Courier New) и <code>Format('%6.2f%10.2f', [x, y])</code>.</li>
+<li><code>ListBox1.Items.Add(...)</code> — то же для списка.</li>
+<li>Ввод последовательности «до нуля» в оконной программе — через диалог <code>InputBox('Ввод', 'Число:', '0')</code> внутри цикла <code>repeat</code>, либо из строк Memo.</li>
+</ul>
+<h4>Табулирование функции</h4>
+<p>Шаг дробный, поэтому используют <code>while</code>, а в условии оставляют запас на погрешность: <code>while x &lt;= b + h / 2 do</code>.</p>
+<div class="note"><b>Случайные числа.</b> <code>Randomize</code> — один раз (в FormCreate). <code>Random(10)</code> даёт 0…9, число от 1 до 10 — <code>Random(10) + 1</code>.</div>
+`,
+snip:{loops:`for i := 1 to n do             { известное число повторений }
+  s := s + i;
+
+while n > 0 do                 { пока условие истинно }
+begin
+  s := s + n mod 10;
+  n := n div 10;
+end;
+
+repeat                         { хотя бы один раз }
+  x := StrToInt(InputBox('Ввод', 'Число (0 — конец):', '0'));
+until x = 0;`},
+examples:[
+{t:'Таблица квадратов в Memo', d:'Цикл for и форматный вывод строк.',
+code:`procedure TForm1.btnTableClick(Sender: TObject);
+var
+  i: Integer;
+begin
+  Memo1.Clear;
+  Memo1.Lines.Add('  x    x²     x³');
+  for i := 1 to 5 do
+    Memo1.Lines.Add(Format('%3d %5d %6d', [i, i * i, i * i * i]));
+end;`,
+form:{t:'Таблица степеней', i:[['b','Построить'],['m',['  x    x²     x³','  1     1      1','  2     4      8','  3     9     27','  4    16     64','  5    25    125']]]}},
+{t:'Сумма чисел, введённых до нуля', d:'Цикл repeat с InputBox: удобно для последовательностей неизвестной длины.',
+code:`procedure TForm1.btnInputClick(Sender: TObject);
+var
+  x, s, k: Integer;
+begin
+  s := 0;  k := 0;
+  Memo1.Clear;
+  repeat
+    x := StrToIntDef(InputBox('Ввод', 'Число (0 — конец):', '0'), 0);
+    if x <> 0 then
+    begin
+      Memo1.Lines.Add(IntToStr(x));
+      s := s + x;
+      Inc(k);
+    end;
+  until x = 0;
+  lblResult.Caption := Format('Чисел: %d, сумма: %d', [k, s]);
+end;`,
+form:{t:'Сумма последовательности', i:[['b','Ввести числа'],['m',['45','23','15']],['r','Чисел: 3, сумма: 83']]}},
+{t:'Табулирование y = x² − 2 в StringGrid', d:'while с дробным шагом; таблица на форме.',
+code:`procedure TForm1.btnTabClick(Sender: TObject);
+var
+  x, y: Real;
+  r: Integer;
+begin
+  sg.ColCount := 2;  sg.RowCount := 1;
+  sg.Cells[0, 0] := 'x';  sg.Cells[1, 0] := 'y';
+  x := -2;  r := 0;
+  while x <= 2 + 0.25 do
+  begin
+    y := Sqr(x) - 2;
+    Inc(r);
+    sg.RowCount := r + 1;
+    sg.Cells[0, r] := FormatFloat('0.00', x);
+    sg.Cells[1, r] := FormatFloat('0.00', y);
+    x := x + 0.5;
+  end;
+end;`,
+form:{t:'Табулирование', i:[['b','Построить'],['g',[['x','y'],['-2,00','2,00'],['-1,50','0,25'],['-1,00','-1,00'],['-0,50','-1,75'],['0,00','-2,00']],1]]}}
+],
+groups:[{from:0, t:'Часть А. Цикл for'},{from:4, t:'Часть Б. Циклы while и repeat'},{from:6, t:'Часть В. Выражения, ряды, табулирование'}],
+tasks:[
+{t:'Вывести таблицу умножения 9×9 в StringGrid.', hint:'Два вложенных for; sg.Cells[j, i] := IntToStr(i * j).'},
+{t:'Вычислить факториал числа, введённого в Edit (1! = 1, 8! = 40320).', form:{t:'Факториал', i:[['l','Число','7'],['b','Вычислить'],['r','Факториал 7 равен 5040']]}},
+{t:'Сгенерировать 10 случайных чисел от 1 до 10, вывести их в Memo и вычислить среднее арифметическое.', form:{t:'Случайные числа', i:[['b','Сгенерировать'],['m',['1  3  4  2  7  4  9  6  2  1']],['r','Среднее арифметическое: 3,90']]}},
+{t:'Вывести таблицу стоимости яблок от 100 г до 1 кг с шагом 100 г. Цена 1 кг вводится в Edit.', form:{t:'Стоимость яблок', i:[['l','Цена 1 кг (тг.)','16,50'],['b','Таблица'],['g',[['Вес, г','Стоимость'],['100','1,65'],['200','3,30'],['300','4,95'],['…','…'],['1000','16,50']],1]]}},
+{t:'Вычислить сумму и среднее арифметическое последовательности положительных чисел, вводимых через InputBox (0 — конец ввода).', form:{t:'Среднее арифметическое', i:[['b','Ввести числа'],['m',['45','23','15']],['r','Чисел: 3  Сумма: 83  Среднее: 27,67']]}, hint:'Не делите на ноль, если сразу введён 0.'},
+{t:'Определить максимальное число в последовательности положительных чисел, вводимых через InputBox (0 — конец ввода).', form:{t:'Максимум последовательности', i:[['b','Ввести числа'],['m',['56','75','43']],['r','Максимальное число: 75']]}},
+{t:'Найти значение выражения 6x⁶ + 5x⁵ − 4x⁴ + 3x³ − 2x² + x для x из Edit.', hint:'Схема Горнера: (((((6x + 5)x − 4)x + 3)x − 2)x + 1)·x. Проверьте через Power(x, n) из модуля Math.'},
+{t:'Найти сумму ряда x + x/3! + x/5! + x/7! + … + x/k! (k — нечётное, вводится в Edit).', hint:'Знаменатель накапливайте: от (i−2)! к i! — умножение на (i−1)·i.'},
+{t:'Вывести в StringGrid таблицу значений функции y = |x| на отрезке [−4; 4] с шагом 0,5.', form:{t:'y = |x|', i:[['b','Построить'],['g',[['x','y'],['-4,00','4,00'],['-3,50','3,50'],['…','…'],['4,00','4,00']],1]]}, hint:'Эта таблица пригодится в ЛР 7 — там по ней строится график.'}
+]});
+
+LABS.push({
+id:'k3l4', course:3, num:4, rup:'1.12', title:'Одномерные массивы: заполнение, поиск, сортировка',
+short:'Описание массива, ввод из Memo и StringGrid, минимум и максимум, обмен элементов, сортировка',
+videos:[yt('Delphi одномерный массив урок'), yt('Delphi сортировка пузырьком массив'), yt('Delphi массив StringGrid ввод вывод')],
+docs:[{t:'Массивы в Delphi — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Structured_Types_(Delphi)'}],
+theory:`
+<p><b>Массив</b> — набор однотипных элементов с общим именем; элемент выбирается индексом: <code>a[i]</code>.</p>
+@@code:decl@@
+<h4>Ввод и вывод массива на форме</h4>
+<ul>
+<li><b>Memo</b>: по одному числу в строке. <code>Memo1.Lines.Count</code> — количество строк, <code>Memo1.Lines[i-1]</code> — i-я строка (нумерация строк с 0).</li>
+<li><b>StringGrid</b> из одной строки: <code>sg.Cells[i-1, 0]</code>. В свойстве <code>Options</code> включите <code>goEditing</code>, чтобы можно было вводить числа.</li>
+<li><b>Edit</b> с числами через пробел — разбор строки (см. тему «Строки»).</li>
+</ul>
+<h4>Типовые алгоритмы</h4>
+<div class="scroll"><table>
+<thead><tr><th>Задача</th><th>Идея</th></tr></thead>
+<tbody>
+<tr><td>Сумма, среднее</td><td><code>s := s + a[i]</code>, затем деление на количество</td></tr>
+<tr><td>Минимум и его номер</td><td><code>imin := 1</code>; если <code>a[i] &lt; a[imin]</code> → <code>imin := i</code></td></tr>
+<tr><td>Обмен</td><td><code>t := a[i]; a[i] := a[j]; a[j] := t;</code></td></tr>
+<tr><td>Подсчёт по условию</td><td><code>if a[i] &lt;&gt; 0 then Inc(k)</code></td></tr>
+<tr><td>Сортировка «пузырьком»</td><td>сравнение соседей, больший «всплывает» в конец</td></tr>
+<tr><td>Сортировка выбором</td><td>минимум из a[i..N] меняется местами с a[i]</td></tr>
+</tbody></table></div>
+<div class="note"><b>Выход за границы.</b> Обращение к <code>a[11]</code> при N = 10 портит память. Включите проверку: <i>Project → Options → Compiler → Range checking</i>.</div>
+`,
+snip:{decl:`const
+  N = 10;
+var
+  a: array[1..N] of Integer;   { 10 целых чисел }`},
+examples:[
+{t:'Заполнение случайными числами и поиск максимума', d:'Вывод в однострочный StringGrid, результат в Label.',
+code:`const
+  N = 10;
+var
+  a: array[1..N] of Integer;
+
+procedure TForm1.btnFillClick(Sender: TObject);
+var
+  i, imax: Integer;
+begin
+  sg.ColCount := N;  sg.RowCount := 1;  sg.FixedRows := 0;  sg.FixedCols := 0;
+  for i := 1 to N do
+  begin
+    a[i] := Random(101) - 50;
+    sg.Cells[i - 1, 0] := IntToStr(a[i]);
+  end;
+  imax := 1;
+  for i := 2 to N do
+    if a[i] > a[imax] then imax := i;
+  lblResult.Caption := Format('Максимум a[%d] = %d', [imax, a[imax]]);
+end;`,
+form:{t:'Максимум массива', i:[['b','Заполнить'],['g',[['12','-40','7','48','-3','25','-17','0','33','-9']],0],['r','Максимум a[4] = 48']]}},
+{t:'Сортировка «пузырьком» из Memo в Memo', d:'Числа берутся из Memo1 (по одному в строке), отсортированные — в Memo2.',
+code:`procedure TForm1.btnSortClick(Sender: TObject);
+var
+  a: array[1..100] of Integer;
+  n, i, j, t: Integer;
+begin
+  n := Memo1.Lines.Count;
+  for i := 1 to n do
+    a[i] := StrToInt(Memo1.Lines[i - 1]);
+  for i := 1 to n - 1 do
+    for j := 1 to n - i do
+      if a[j] > a[j + 1] then
+      begin
+        t := a[j];  a[j] := a[j + 1];  a[j + 1] := t;
+      end;
+  Memo2.Clear;
+  for i := 1 to n do
+    Memo2.Lines.Add(IntToStr(a[i]));
+end;`,
+form:{t:'Сортировка', i:[['m',['5','-2','9','0','3']],['b','Сортировать'],['m',['-2','0','3','5','9']]]}}
+],
+tasks:[
+{t:'В массиве из 25 случайных целых чисел найти наименьший элемент и поменять его местами с последним. Показать массив до и после в двух StringGrid.'},
+{t:'Вычислить среднее арифметическое ненулевых элементов массива из 10 целых чисел, введённых в StringGrid.', form:{t:'Ненулевые элементы', i:[['g',[['23','0','45','-5','12','0','-2','30','0','64']],0],['b','Вычислить'],['r','Сумма: 167  Ненулевых: 7  Среднее: 23,86']]}},
+{t:'Определить, у скольких учеников рост выше среднего по классу. Рост вводится в Memo (по одному значению в строке).', form:{t:'Анализ роста', i:[['m',['175','170','180','168','170']],['b','Анализ'],['r','Средний рост 172,6 см. Выше среднего: 2 чел.']]}, hint:'Два прохода: сначала среднее, потом подсчёт.'},
+{t:'Упорядочить по возрастанию массив из 15 целых чисел (заполнение — случайно, вывод до и после сортировки).'},
+{t:'Упорядочить по убыванию массив из 10 вещественных чисел, затем разделить все элементы на наименьший и вывести результат.', hint:'После сортировки по убыванию минимум — последний элемент. Сохраните его до деления и проверьте на ноль.'}
+]});
+
+LABS.push({
+id:'k3l5', course:3, num:5, rup:'1.16', title:'Процедуры и функции пользователя, модули (unit)',
+short:'Собственные подпрограммы, параметры-значения и параметры-переменные, вынос кода в отдельный модуль',
+videos:[yt('Delphi процедуры и функции урок'), yt('Delphi var параметры процедуры'), yt('Delphi создание своего модуля unit')],
+docs:[{t:'Процедуры и функции — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Procedures_and_Functions_(Delphi)'}],
+theory:`
+<p>Подпрограмма — именованный фрагмент кода, который вызывается из разных мест. Она убирает повторы, делает обработчики кнопок короткими и понятными.</p>
+<h4>Функция и процедура</h4>
+@@code:syn@@
+<ul>
+<li><b>Функция</b> возвращает значение через <code>Result</code> и используется в выражениях: <code>s := Fact(5) * 2</code>.</li>
+<li><b>Процедура</b> ничего не возвращает и вызывается отдельным оператором: <code>Swap(a, b);</code></li>
+<li>Подпрограмму пишут в разделе <code>implementation</code> модуля формы <b>выше</b> обработчиков, которые её вызывают (или объявляют заранее).</li>
+</ul>
+<h4>Виды параметров</h4>
+<div class="scroll"><table>
+<thead><tr><th>Запись</th><th>Вид</th><th>Что происходит</th></tr></thead>
+<tbody>
+<tr><td><code>(x: Integer)</code></td><td>параметр-значение</td><td>передаётся копия; изменения внутри не видны снаружи</td></tr>
+<tr><td><code>(var x: Integer)</code></td><td>параметр-переменная</td><td>передаётся сама переменная; изменения сохраняются — так возвращают несколько результатов</td></tr>
+<tr><td><code>(const s: String)</code></td><td>параметр-константа</td><td>менять нельзя; экономит память для строк и массивов</td></tr>
+</tbody></table></div>
+<p>Переменные, описанные внутри подпрограммы, — <b>локальные</b>: они существуют только во время её работы.</p>
+<h4>Модуль (unit)</h4>
+<p>Общие подпрограммы выносят в отдельный модуль: <i>File → New → Unit</i>. В части <code>interface</code> — заголовки (то, что видно другим модулям), в <code>implementation</code> — тела подпрограмм. Модуль подключают к форме строкой <code>uses UMyMath;</code>.</p>
+@@code:unit@@
+`,
+snip:{syn:`function Fact(n: Integer): Int64;      { функция }
+var
+  i: Integer;
+begin
+  Result := 1;
+  for i := 2 to n do
+    Result := Result * i;
+end;
+
+procedure Swap(var a, b: Integer);     { процедура }
+var
+  t: Integer;
+begin
+  t := a;  a := b;  b := t;
+end;`, unit:`unit UMyMath;
+
+interface
+
+function IsPrime(n: Integer): Boolean;
+function Fact(n: Integer): Int64;
+
+implementation
+
+function IsPrime(n: Integer): Boolean;
+var
+  d: Integer;
+begin
+  Result := n > 1;
+  d := 2;
+  while Result and (d * d <= n) do
+  begin
+    if n mod d = 0 then Result := False;
+    Inc(d);
+  end;
+end;
+
+function Fact(n: Integer): Int64;
+var
+  i: Integer;
+begin
+  Result := 1;
+  for i := 2 to n do Result := Result * i;
+end;
+
+end.`},
+examples:[
+{t:'Простые числа до N', d:'Функция IsPrime из модуля UMyMath, вывод в ListBox.',
+code:`uses UMyMath;
+
+procedure TForm1.btnPrimesClick(Sender: TObject);
+var
+  n, i: Integer;
+begin
+  n := StrToInt(edN.Text);
+  ListBox1.Clear;
+  for i := 2 to n do
+    if IsPrime(i) then
+      ListBox1.Items.Add(IntToStr(i));
+  lblCount.Caption := 'Найдено: ' + IntToStr(ListBox1.Items.Count);
+end;`,
+form:{t:'Простые числа', i:[['l','N','30'],['b','Найти'],['m',['2  3  5  7  11  13','17  19  23  29']],['r','Найдено: 10']]}},
+{t:'Несколько результатов через var-параметры', d:'Процедура возвращает минимум и максимум трёх чисел.',
+code:`procedure MinMax(a, b, c: Real; var mn, mx: Real);
+begin
+  mn := a;  mx := a;
+  if b < mn then mn := b;
+  if c < mn then mn := c;
+  if b > mx then mx := b;
+  if c > mx then mx := c;
+end;
+
+procedure TForm1.Button1Click(Sender: TObject);
+var
+  lo, hi: Real;
+begin
+  MinMax(StrToFloat(Edit1.Text), StrToFloat(Edit2.Text),
+         StrToFloat(Edit3.Text), lo, hi);
+  Label4.Caption := Format('min = %.2f   max = %.2f', [lo, hi]);
+end;`,
+form:{t:'Минимум и максимум', i:[['l','a','4'],['l','b','12,5'],['l','c','7'],['b','Найти'],['r','min = 4,00   max = 12,50']]}}
+],
+tasks:[
+{t:'Написать функцию TriangleArea(a, b, c: Real): Real, вычисляющую площадь треугольника по формуле Герона. Если треугольник не существует — функция возвращает −1, а программа выводит сообщение.', form:{t:'Формула Герона', i:[['l','a','3'],['l','b','4'],['l','c','5'],['b','Площадь'],['r','Площадь треугольника: 6,00']]}},
+{t:'Оформить вычисление факториала из ЛР 3 как функцию Fact(n) и с её помощью вывести в Memo таблицу n! для n от 1 до 15.'},
+{t:'Написать функцию ToBinary(n: Integer): String, переводящую число в двоичную запись, и обратную FromBinary. Проверить обе на форме.', form:{t:'Двоичная система', i:[['l','Десятичное','45'],['b','В двоичную'],['r','101101']]}, hint:'Остатки от деления на 2 дописываются слева: Result := IntToStr(n mod 2) + Result.'},
+{t:'Написать процедуру ArrayStat(const a: array of Integer; var mn, mx: Integer; var avg: Real) и применить её к массиву из ЛР 4.', hint:'У открытого массива индексы с 0: for i := 0 to High(a) do.'},
+{t:'Создать модуль UMyMath, перенести в него все функции этой работы, подключить его к форме через uses и убедиться, что программа работает.'}
+]});
+
+LABS.push({
+id:'k3l6', course:3, num:6, rup:'1.18', title:'Работа с текстовыми файлами: запись и чтение данных',
+short:'TextFile, Rewrite, Reset, Append, построчное чтение; SaveToFile / LoadFromFile; диалоги открытия и сохранения',
+videos:[yt('Delphi текстовый файл AssignFile Rewrite Reset'), yt('Delphi OpenDialog SaveDialog Memo LoadFromFile'), yt('Delphi чтение файла построчно')],
+docs:[{t:'TOpenDialog — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.Dialogs.TOpenDialog'}],
+theory:`
+<p>Данные в переменных пропадают после закрытия программы. Чтобы их сохранить, используют файлы. Текстовый файл — набор строк, его можно открыть Блокнотом.</p>
+<h4>Порядок работы с текстовым файлом</h4>
+@@code:steps@@
+<div class="scroll"><table>
+<thead><tr><th>Процедура</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>AssignFile(f, имя)</code></td><td>связывает переменную с файлом на диске</td></tr>
+<tr><td><code>Rewrite(f)</code></td><td>создаёт новый файл (старый стирается) для записи</td></tr>
+<tr><td><code>Reset(f)</code></td><td>открывает существующий файл для чтения</td></tr>
+<tr><td><code>Append(f)</code></td><td>открывает для дописывания в конец</td></tr>
+<tr><td><code>Writeln(f, …)</code> / <code>Readln(f, s)</code></td><td>запись / чтение строки</td></tr>
+<tr><td><code>Eof(f)</code></td><td>True, когда достигнут конец файла</td></tr>
+<tr><td><code>CloseFile(f)</code></td><td>закрывает файл — обязательно, иначе данные могут не записаться</td></tr>
+</tbody></table></div>
+<h4>Быстрый способ для Memo и ListBox</h4>
+<p><code>Memo1.Lines.SaveToFile('notes.txt')</code> и <code>Memo1.Lines.LoadFromFile('notes.txt')</code> сохраняют и загружают весь текст одной строкой кода.</p>
+<h4>Диалоги (вкладка Dialogs)</h4>
+<p><code>OpenDialog1.Execute</code> показывает окно выбора файла и возвращает True, если пользователь нажал «Открыть»; имя файла — в <code>OpenDialog1.FileName</code>. Свойство <code>Filter</code>: <code>Текстовые файлы|*.txt|Все файлы|*.*</code>.</p>
+<div class="note"><b>Файл может отсутствовать.</b> Перед <code>Reset</code> проверяйте <code>FileExists(имя)</code>, а закрытие файла помещайте в <code>try … finally</code> (подробнее — в ЛР 9).</div>
+`,
+snip:{steps:`var
+  f: TextFile;
+  s: String;
+begin
+  AssignFile(f, 'data.txt');
+  Rewrite(f);                 { запись }
+  Writeln(f, 'Первая строка');
+  CloseFile(f);
+
+  Reset(f);                   { чтение }
+  while not Eof(f) do
+  begin
+    Readln(f, s);
+    Memo1.Lines.Add(s);
+  end;
+  CloseFile(f);
+end;`},
+examples:[
+{t:'Блокнот: открыть и сохранить', d:'Memo + OpenDialog + SaveDialog.',
+code:`procedure TForm1.btnOpenClick(Sender: TObject);
+begin
+  if OpenDialog1.Execute then
+  begin
+    Memo1.Lines.LoadFromFile(OpenDialog1.FileName);
+    Caption := 'Блокнот — ' + ExtractFileName(OpenDialog1.FileName);
+  end;
+end;
+
+procedure TForm1.btnSaveClick(Sender: TObject);
+begin
+  if SaveDialog1.Execute then
+    Memo1.Lines.SaveToFile(SaveDialog1.FileName);
+end;`,
+form:{t:'Блокнот — notes.txt', i:[['b','Открыть','Сохранить'],['m',['Купить тетради','Сдать ЛР 6 до пятницы','Повторить циклы']]]}},
+{t:'Числа из файла: сумма и среднее', d:'Построчное чтение числового файла.',
+code:`procedure TForm1.btnReadClick(Sender: TObject);
+var
+  f: TextFile;
+  s: String;
+  sum: Real;
+  k: Integer;
+begin
+  if not FileExists('numbers.txt') then
+  begin
+    ShowMessage('Файл numbers.txt не найден');
+    Exit;
+  end;
+  AssignFile(f, 'numbers.txt');
+  Reset(f);
+  sum := 0;  k := 0;
+  while not Eof(f) do
+  begin
+    Readln(f, s);
+    if Trim(s) <> '' then
+    begin
+      sum := sum + StrToFloat(s);
+      Inc(k);
+    end;
+  end;
+  CloseFile(f);
+  if k > 0 then
+    lblResult.Caption := Format('Чисел: %d, сумма: %.2f, среднее: %.2f', [k, sum, sum / k]);
+end;`,
+form:{t:'Чтение файла', i:[['b','Прочитать'],['r','Чисел: 20, сумма: 1043,00, среднее: 52,15']]}}
+],
+tasks:[
+{t:'Записная книжка: Memo, кнопки «Открыть», «Сохранить», «Очистить». Использовать OpenDialog и SaveDialog с фильтром *.txt.'},
+{t:'Записать в файл numbers.txt 20 случайных чисел от 1 до 100 (по одному в строке), затем прочитать файл и вывести сумму, среднее и максимум.'},
+{t:'Телефонный справочник: строки вида «Фамилия;телефон» хранятся в файле phones.txt. Добавление записи (Append) и поиск номера по фамилии.', form:{t:'Справочник', i:[['l','Фамилия','Сейтказиев'],['b','Найти','Добавить'],['r','Сейтказиев: 8 700 555 12 34']]}, hint:'Разделите строку: p := Pos(\';\', s); Copy(s, 1, p − 1) — фамилия, Copy(s, p + 1, 100) — телефон.'},
+{t:'Подсчитать в выбранном текстовом файле количество строк, слов и символов.'},
+{t:'Сохранить содержимое таблицы StringGrid (из ЛР 4) в текстовый файл в формате CSV (значения через «;») и загрузить её обратно.'}
+]});
+
+LABS.push({
+id:'k3l7', course:3, num:7, rup:'1.21', title:'Построение графика функции на Canvas',
+short:'Компонент Image, свойства Canvas, Pen, Brush; перевод математических координат в экранные; оси и подписи',
+videos:[yt('Delphi Canvas график функции Image'), yt('Delphi Canvas MoveTo LineTo рисование'), yt('Delphi графика Pen Brush урок')],
+docs:[{t:'TCanvas — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.Graphics.TCanvas'},{t:'TImage — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.ExtCtrls.TImage'}],
+theory:`
+<p>Рисование в Delphi выполняется на <b>холсте</b> — свойстве <code>Canvas</code> формы или компонента <code>TImage</code> (вкладка Additional). У Image рисунок сохраняется при перекрытии окна, поэтому графики рисуют на нём.</p>
+<h4>Инструменты холста</h4>
+<div class="scroll"><table>
+<thead><tr><th>Свойство / метод</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><code>Pen.Color</code>, <code>Pen.Width</code></td><td>цвет и толщина линий (<code>clRed</code>, <code>clBlue</code>, <code>clGray</code>…)</td></tr>
+<tr><td><code>Brush.Color</code></td><td>цвет заливки</td></tr>
+<tr><td><code>MoveTo(x, y)</code> / <code>LineTo(x, y)</code></td><td>переместить перо / провести линию</td></tr>
+<tr><td><code>Rectangle</code>, <code>Ellipse(x1, y1, x2, y2)</code></td><td>прямоугольник, эллипс</td></tr>
+<tr><td><code>TextOut(x, y, s)</code></td><td>вывод текста</td></tr>
+<tr><td><code>FillRect(Rect(…))</code></td><td>закрасить область (очистка)</td></tr>
+</tbody></table></div>
+<h4>Экранные и математические координаты</h4>
+<p>На экране начало координат — в <b>левом верхнем углу</b>, ось Y направлена <b>вниз</b>, единица — пиксель. Поэтому точку (x, y) графика пересчитывают:</p>
+@@code:conv@@
+<p>Здесь <code>x0, y0</code> — пиксели, где находится начало координат, <code>k</code> — масштаб (пикселей в единице). Минус у Y «переворачивает» ось вверх.</p>
+<h4>Алгоритм построения графика</h4>
+<ol>
+<li>Очистить холст, нарисовать оси и деления.</li>
+<li>Перебрать x от a до b с малым шагом (например, 0,01).</li>
+<li>Для первой точки — <code>MoveTo</code>, для остальных — <code>LineTo</code>.</li>
+</ol>
+`,
+snip:{conv:`sx := x0 + Round(x * k);     { экранный X }
+sy := y0 - Round(y * k);     { экранный Y: минус — ось вверх }`},
+examples:[
+{t:'График y = sin(x) с осями', d:'Image1 размером 400×300, кнопка «Построить».',
+code:`procedure TForm1.btnPlotClick(Sender: TObject);
+const
+  k = 40;                       { пикселей в единице }
+var
+  x, y: Real;
+  x0, y0, sx, sy: Integer;
+  first: Boolean;
+begin
+  with Image1.Canvas do
+  begin
+    Brush.Color := clWhite;
+    FillRect(Rect(0, 0, Image1.Width, Image1.Height));
+    x0 := Image1.Width div 2;  y0 := Image1.Height div 2;
+    Pen.Color := clGray;  Pen.Width := 1;          { оси }
+    MoveTo(0, y0);  LineTo(Image1.Width, y0);
+    MoveTo(x0, 0);  LineTo(x0, Image1.Height);
+    TextOut(Image1.Width - 12, y0 + 4, 'x');
+    TextOut(x0 + 6, 2, 'y');
+    Pen.Color := clBlue;  Pen.Width := 2;          { график }
+    x := -5;  first := True;
+    while x <= 5 do
+    begin
+      y := Sin(x);
+      sx := x0 + Round(x * k);
+      sy := y0 - Round(y * k);
+      if first then MoveTo(sx, sy) else LineTo(sx, sy);
+      first := False;
+      x := x + 0.01;
+    end;
+  end;
+end;`,
+form:{t:'График функции', i:[['img','sin'],['b','Построить']]}},
+{t:'Столбчатая диаграмма по массиву', d:'Высота столбца пропорциональна значению.',
+code:`procedure TForm1.btnBarsClick(Sender: TObject);
+const
+  v: array[1..6] of Integer = (12, 30, 22, 45, 18, 36);
+var
+  i, w, h, mx: Integer;
+begin
+  mx := 0;
+  for i := 1 to 6 do if v[i] > mx then mx := v[i];
+  w := Image1.Width div 6;
+  with Image1.Canvas do
+  begin
+    Brush.Color := clWhite;
+    FillRect(Rect(0, 0, Image1.Width, Image1.Height));
+    Brush.Color := clSkyBlue;
+    for i := 1 to 6 do
+    begin
+      h := Round(v[i] / mx * (Image1.Height - 30));
+      Rectangle((i - 1) * w + 8, Image1.Height - h, i * w - 8, Image1.Height);
+      TextOut((i - 1) * w + 12, Image1.Height - h - 18, IntToStr(v[i]));
+    end;
+  end;
+end;`,
+form:{t:'Диаграмма', i:[['img','bars'],['b','Построить']]}}
+],
+tasks:[
+{t:'Построить график функции y = |x| на отрезке [−4; 4] (таблица значений — из ЛР 3) с осями координат и подписями осей.'},
+{t:'Построить график y = x² − 2 на отрезке [−3; 3]. Нанести на оси деления через 1 с подписями чисел.', hint:'Цикл for i := −3 to 3 do: короткий отрезок на оси и TextOut(x0 + i*k, y0 + 4, IntToStr(i)).'},
+{t:'Построить на одном холсте графики sin(x) и cos(x) разными цветами и подписать их (легенда).'},
+{t:'Пользователь вводит границы отрезка a и b, а функцию выбирает в RadioGroup (sin x, x², |x|, √x). Программа строит выбранный график.', form:{t:'Построитель графиков', i:[['l','a','-5'],['l','b','5'],['rg','Функция',['sin x','x²','|x|','√x'],0],['b','Построить'],['img','sin']]}, hint:'Масштаб подбирайте автоматически: k := Image1.Width / (b − a). Для √x пропускайте x < 0.'},
+{t:'Построить столбчатую диаграмму успеваемости группы: количество оценок «5», «4», «3», «2» вводится в четыре Edit; столбцы разного цвета с подписями.'}
+]});
+
+LABS.push({
+id:'k3l8', course:3, num:8, rup:'1.22', title:'Компонент Timer: простая анимация',
+short:'TTimer, событие OnTimer, Interval; движение объектов, часы, секундомер, двойная буферизация',
+videos:[yt('Delphi Timer анимация урок'), yt('Delphi движение объекта Timer Shape'), yt('Delphi часы на Timer')],
+docs:[{t:'TTimer — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.ExtCtrls.TTimer'}],
+theory:`
+<p>Компонент <code>TTimer</code> (вкладка System) невидим на форме во время работы. Через каждые <code>Interval</code> миллисекунд он вызывает событие <code>OnTimer</code>. Каждый вызов — один «кадр» анимации.</p>
+<div class="scroll"><table>
+<thead><tr><th>Свойство</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><code>Interval</code></td><td>период в миллисекундах: 1000 — раз в секунду, 20 — 50 кадров в секунду</td></tr>
+<tr><td><code>Enabled</code></td><td>True — таймер работает; кнопки «Старт/Стоп» просто меняют это свойство</td></tr>
+<tr><td><code>OnTimer</code></td><td>обработчик, вызываемый по таймеру</td></tr>
+</tbody></table></div>
+<h4>Принцип анимации</h4>
+<p>В каждом кадре: изменить координаты объекта → перерисовать. Двигать можно готовый компонент (<code>Shape1.Left := Shape1.Left + dx</code>) — это проще всего — или рисовать на Canvas: стереть старое положение и нарисовать новое.</p>
+@@code:bounce@@
+<p>Отскок от стенки — смена знака скорости: <code>dx := -dx</code>.</p>
+<div class="note"><b>Мерцание.</b> Если изображение мигает, включите <code>DoubleBuffered := True</code> у формы (в FormCreate) — кадр сначала рисуется в памяти, потом выводится целиком.</div>
+<h4>Время и дата</h4>
+<p><code>Now</code> — текущие дата и время, <code>Time</code> — время. Форматирование: <code>FormatDateTime('hh:nn:ss', Now)</code>, <code>FormatDateTime('dd.mm.yyyy', Date)</code>. Обратите внимание: минуты обозначаются <code>nn</code>, а не mm.</p>
+`,
+snip:{bounce:`procedure TForm1.Timer1Timer(Sender: TObject);
+begin
+  Shape1.Left := Shape1.Left + dx;     { dx, dy — поля формы }
+  Shape1.Top  := Shape1.Top + dy;
+  if (Shape1.Left <= 0) or (Shape1.Left + Shape1.Width >= ClientWidth) then
+    dx := -dx;
+  if (Shape1.Top <= 0) or (Shape1.Top + Shape1.Height >= ClientHeight) then
+    dy := -dy;
+end;`},
+examples:[
+{t:'Цифровые часы', d:'Timer1.Interval = 1000; Label с крупным шрифтом.',
+code:`procedure TForm1.Timer1Timer(Sender: TObject);
+begin
+  lblTime.Caption := FormatDateTime('hh:nn:ss', Now);
+  lblDate.Caption := FormatDateTime('dddd, dd.mm.yyyy', Now);
+end;`,
+form:{t:'Часы', i:[['clock']]}},
+{t:'Секундомер: Старт / Стоп / Сброс', d:'Interval = 100; счётчик десятых долей секунды в поле формы.',
+code:`procedure TForm1.Timer1Timer(Sender: TObject);
+begin
+  Inc(FTicks);                                  { FTicks: Integer — поле формы }
+  lblTime.Caption := Format('%d:%.2d,%d',
+    [FTicks div 600, (FTicks div 10) mod 60, FTicks mod 10]);
+end;
+
+procedure TForm1.btnStartClick(Sender: TObject);
+begin
+  Timer1.Enabled := not Timer1.Enabled;
+  if Timer1.Enabled then btnStart.Caption := 'Стоп'
+  else btnStart.Caption := 'Старт';
+end;
+
+procedure TForm1.btnResetClick(Sender: TObject);
+begin
+  FTicks := 0;
+  lblTime.Caption := '0:00,0';
+end;`,
+form:{t:'Секундомер', i:[['r','1:07,4'],['b','Стоп','Сброс']]}},
+{t:'Мяч, отскакивающий от стенок', d:'Shape1 (shCircle) движется по форме; dx, dy — поля формы.',
+code:`procedure TForm1.FormCreate(Sender: TObject);
+begin
+  DoubleBuffered := True;
+  dx := 4;  dy := 3;
+  Timer1.Interval := 20;
+end;`,
+form:{t:'Мяч', i:[['img','ball']]}}
+],
+tasks:[
+{t:'Цифровые часы с датой и днём недели. Добавить кнопку, переключающую формат 24/12 часов.'},
+{t:'Бегущая строка: текст в Label движется справа налево и, уйдя за левый край, снова появляется справа.', hint:'Label1.Left := Label1.Left − 2; if Label1.Left + Label1.Width < 0 then Label1.Left := ClientWidth.'},
+{t:'Мяч (Shape) отскакивает от стенок формы. Кнопками «Быстрее» и «Медленнее» менять скорость, кнопкой «Пауза» — останавливать.'},
+{t:'Светофор: три Shape-круга, которые по таймеру переключаются красный → жёлтый → зелёный с разной длительностью.', hint:'Счётчик состояний 0..2 и case; длительность — меняйте Timer1.Interval при переключении.'},
+{t:'Секундомер с кнопками «Старт/Стоп», «Сброс» и «Круг» (время круга добавляется в ListBox).'},
+{t:'Повышенный уровень: аналоговые часы на Canvas — циферблат и три стрелки, положение которых вычисляется через Sin и Cos.', hint:'Угол секундной стрелки: a := s * 6 * Pi / 180; конец стрелки: x0 + Round(R * Sin(a)), y0 − Round(R * Cos(a)).'}
+]});
+
+LABS.push({
+id:'k3l9', course:3, num:9, rup:'2.2', title:'Пошаговая отладка; обработка исключений try…except…finally',
+short:'Виды ошибок, точки останова, пошаговое выполнение, Watch; исключения и их перехват',
+videos:[yt('Delphi отладка точка останова пошаговое выполнение'), yt('Delphi try except исключения урок'), yt('Delphi try finally')],
+docs:[{t:'Исключения — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Exceptions_(Delphi)'}],
+theory:`
+<h4>Виды ошибок</h4>
+<div class="scroll"><table>
+<thead><tr><th>Вид</th><th>Когда проявляется</th><th>Пример</th></tr></thead>
+<tbody>
+<tr><td>Синтаксическая</td><td>при компиляции, программа не запускается</td><td>пропущена <code>;</code>, не описана переменная</td></tr>
+<tr><td>Времени выполнения</td><td>программа «падает» с сообщением</td><td>деление на ноль, <code>StrToInt('abc')</code></td></tr>
+<tr><td>Логическая</td><td>программа работает, но результат неверный</td><td>сумма не обнулена, <code>&lt;</code> вместо <code>&lt;=</code></td></tr>
+</tbody></table></div>
+<h4>Отладчик Delphi</h4>
+<div class="scroll"><table>
+<thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+<tbody>
+<tr><td><code>F5</code></td><td>поставить / снять точку останова на строке</td></tr>
+<tr><td><code>F9</code></td><td>запустить (до точки останова)</td></tr>
+<tr><td><code>F8</code></td><td>шаг <b>без</b> захода в подпрограммы (Step Over)</td></tr>
+<tr><td><code>F7</code></td><td>шаг <b>с</b> заходом в подпрограмму (Trace Into)</td></tr>
+<tr><td><code>Ctrl+F5</code></td><td>добавить переменную в окно наблюдения Watch</td></tr>
+<tr><td><code>Ctrl+F7</code></td><td>Evaluate/Modify — посмотреть или изменить значение</td></tr>
+<tr><td><code>Ctrl+F2</code></td><td>прервать отладку</td></tr>
+</tbody></table></div>
+<p>Во время остановки наведите мышь на переменную — появится её значение.</p>
+<h4>Исключения</h4>
+<p>Ошибка времени выполнения создаёт <b>исключение</b> — объект с описанием ошибки. Его можно перехватить и обработать, не давая программе «упасть».</p>
+@@code:exc@@
+<div class="scroll"><table>
+<thead><tr><th>Класс исключения</th><th>Причина</th></tr></thead>
+<tbody>
+<tr><td><code>EConvertError</code></td><td>неверное преобразование строки в число</td></tr>
+<tr><td><code>EZeroDivide</code></td><td>деление вещественного числа на ноль</td></tr>
+<tr><td><code>EDivByZero</code></td><td>целочисленное деление (div, mod) на ноль</td></tr>
+<tr><td><code>ERangeError</code></td><td>выход за границы массива (при включённой проверке)</td></tr>
+<tr><td><code>EInOutError</code></td><td>ошибка работы с файлом</td></tr>
+</tbody></table></div>
+<p><code>try … finally</code> гарантирует выполнение завершающих действий (закрыть файл, освободить объект) даже при ошибке. <code>raise</code> создаёт исключение вручную.</p>
+<div class="note"><b>Важно при отладке.</b> Когда программа запущена из Delphi, отладчик сначала сам показывает окно исключения, даже если в коде есть except. Нажмите Continue (F9) — дальше сработает ваш обработчик. Запуск exe-файла вне среды покажет только ваше сообщение.</div>
+`,
+snip:{exc:`try
+  a := StrToFloat(Edit1.Text);
+  b := StrToFloat(Edit2.Text);
+  Label3.Caption := FloatToStr(a / b);
+except
+  on EConvertError do
+    ShowMessage('Введите число!');
+  on EZeroDivide do
+    ShowMessage('Деление на ноль!');
+  on E: Exception do
+    ShowMessage('Ошибка: ' + E.Message);
+end;`},
+examples:[
+{t:'Защищённый калькулятор частного', d:'Ошибка ввода подсвечивает поле и возвращает в него фокус.',
+code:`procedure TForm1.btnDivClick(Sender: TObject);
+var
+  a, b: Real;
+begin
+  try
+    a := StrToFloat(Edit1.Text);
+  except
+    on EConvertError do
+    begin
+      ShowMessage('В первом поле должно быть число');
+      Edit1.Color := $00C0C0FF;
+      Edit1.SetFocus;
+      Exit;
+    end;
+  end;
+  Edit1.Color := clWindow;
+  try
+    b := StrToFloat(Edit2.Text);
+    if b = 0 then
+      raise Exception.Create('Делитель не должен быть равен нулю');
+    lblResult.Caption := FloatToStrF(a / b, ffFixed, 10, 3);
+  except
+    on E: Exception do
+      lblResult.Caption := 'Ошибка: ' + E.Message;
+  end;
+end;`,
+form:{t:'Деление', i:[['l','Делимое','12'],['l','Делитель','0'],['b','Разделить'],['r','Ошибка: Делитель не должен быть равен нулю']]}},
+{t:'try … finally при работе с файлом', d:'Файл закроется, даже если в середине чтения произойдёт ошибка.',
+code:`AssignFile(f, 'numbers.txt');
+Reset(f);
+try
+  while not Eof(f) do
+  begin
+    Readln(f, s);
+    sum := sum + StrToFloat(s);     { может вызвать EConvertError }
+  end;
+finally
+  CloseFile(f);                     { выполнится в любом случае }
+end;`, form:null}
+],
+tasks:[
+{t:'Программа должна вычислять сумму 1 + 2 + … + n, но выдаёт неверный ответ. Найдите ошибку с помощью точки останова и окна Watch (переменные i и s), исправьте её и запишите, что увидели в отладчике.', code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  i, n, s: Integer;
+begin
+  n := StrToInt(Edit1.Text);
+  for i := 1 to n do
+  begin
+    s := 0;
+    s := s + i;
+  end;
+  Label2.Caption := IntToStr(s);
+end;`, hint:'Обратите внимание, где обнуляется s.'},
+{t:'Пройдите пошагово (F7) программу из ЛР 5 с функцией IsPrime для числа 15. Запишите в отчёт значения d и Result на каждом шаге цикла.'},
+{t:'Защитить от неверного ввода задачи 2–5 из ЛР 1: при ошибке — понятное сообщение, подсветка поля и возврат фокуса.'},
+{t:'Добавить в программу чтения файла (ЛР 6) обработку отсутствующего файла и строк, которые не являются числами (такие строки пропускать и считать).', hint:'try … except внутри цикла для каждой строки, try … finally — для CloseFile.'},
+{t:'Составить протокол тестирования калькулятора из ЛР 2: таблица «входные данные — ожидаемый результат — полученный результат» не менее чем из 8 тестов, включая граничные и ошибочные значения.'}
+]});
+
+LABS.push({
+id:'k3l10', course:3, num:10, rup:'3.2', title:'Создание класса предметной области с полями, методами и свойствами',
+short:'Объявление класса, private и public, конструктор, свойства с методами чтения и записи, создание и уничтожение объектов',
+videos:[yt('Delphi классы и объекты урок'), yt('Delphi property свойства класса'), yt('Delphi конструктор Create Free объект')],
+docs:[{t:'Классы и объекты — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Classes_and_Objects_(Delphi)'}],
+theory:`
+<p><b>Класс</b> — описание нового типа: какие данные (поля) хранит объект и что он умеет делать (методы). <b>Объект</b> — конкретный экземпляр класса, например конкретный студент или товар.</p>
+@@code:cls@@
+<h4>Элементы класса</h4>
+<div class="scroll"><table>
+<thead><tr><th>Элемент</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td>Поле (<code>FName</code>)</td><td>данные объекта; по соглашению имя начинается с F</td></tr>
+<tr><td>Метод</td><td>процедура или функция класса; в реализации пишется <code>TStudent.AddMark</code></td></tr>
+<tr><td>Свойство (<code>property</code>)</td><td>«умное поле»: чтение и запись идут через поле или метод, где можно проверить значение</td></tr>
+<tr><td>Конструктор <code>Create</code></td><td>создаёт объект и задаёт начальные значения</td></tr>
+<tr><td><code>private</code> / <code>public</code></td><td>скрытая часть класса / доступная всем — это и есть <b>инкапсуляция</b></td></tr>
+</tbody></table></div>
+<h4>Жизнь объекта</h4>
+<p>Объект создаётся вызовом конструктора <code>S := TStudent.Create('Ерлан');</code> и обязательно уничтожается <code>S.Free</code>. Если объект нужен всё время работы формы — создавайте его в <code>FormCreate</code>, а освобождайте в <code>FormDestroy</code>.</p>
+<div class="note"><b>Вы уже работаете с объектами.</b> <code>Button1</code>, <code>Edit1</code>, <code>Form1</code> — объекты классов TButton, TEdit, TForm1; <code>Caption</code> и <code>Text</code> — их свойства, <code>Clear</code> и <code>SetFocus</code> — методы.</div>
+`,
+snip:{cls:`type
+  TStudent = class
+  private
+    FName: String;
+    FSum, FCount: Integer;
+    function GetAverage: Real;
+  public
+    constructor Create(const AName: String);
+    procedure AddMark(m: Integer);
+    property Name: String read FName write FName;
+    property Average: Real read GetAverage;
+  end;
+
+constructor TStudent.Create(const AName: String);
+begin
+  inherited Create;
+  FName := AName;
+end;
+
+procedure TStudent.AddMark(m: Integer);
+begin
+  if (m < 2) or (m > 5) then
+    raise Exception.Create('Оценка должна быть от 2 до 5');
+  FSum := FSum + m;
+  Inc(FCount);
+end;
+
+function TStudent.GetAverage: Real;
+begin
+  if FCount = 0 then Result := 0
+  else Result := FSum / FCount;
+end;`},
+examples:[
+{t:'Использование класса TStudent на форме', d:'Объект живёт всё время работы формы.',
+code:`var
+  St: TStudent;
+
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+  St := TStudent.Create('Жанна Ахметова');
+  lblName.Caption := St.Name;
+end;
+
+procedure TForm1.btnAddClick(Sender: TObject);
+begin
+  St.AddMark(StrToInt(edMark.Text));
+  lbMarks.Items.Add(edMark.Text);
+  lblAvg.Caption := Format('Средний балл: %.2f', [St.Average]);
+end;
+
+procedure TForm1.FormDestroy(Sender: TObject);
+begin
+  St.Free;
+end;`,
+form:{t:'Журнал студента', i:[['t','Жанна Ахметова'],['l','Оценка','5'],['b','Добавить'],['m',['5','4','5','5']],['r','Средний балл: 4,75']]}},
+{t:'Класс «Банковский счёт» со свойством только для чтения', d:'Баланс нельзя изменить напрямую — только методами.',
+code:`type
+  TAccount = class
+  private
+    FBalance: Currency;
+  public
+    procedure Deposit(Sum: Currency);
+    function Withdraw(Sum: Currency): Boolean;
+    property Balance: Currency read FBalance;
+  end;
+
+procedure TAccount.Deposit(Sum: Currency);
+begin
+  if Sum > 0 then FBalance := FBalance + Sum;
+end;
+
+function TAccount.Withdraw(Sum: Currency): Boolean;
+begin
+  Result := (Sum > 0) and (Sum <= FBalance);
+  if Result then FBalance := FBalance - Sum;
+end;`, form:{t:'Счёт', i:[['l','Сумма','5000'],['b','Пополнить','Снять'],['r','Баланс: 12 500,00 тг.']]}}
+],
+tasks:[
+{t:'Создать класс TProduct (наименование, цена, количество) со свойством только для чтения Cost = цена × количество. Цена и количество не могут быть отрицательными (проверка в методах записи свойств).'},
+{t:'Создать класс TStudent по примеру и дополнить: максимальная и минимальная оценка, метод Clear, свойство MarksCount.'},
+{t:'Класс TAccount: пополнение, снятие (с проверкой остатка), история операций в TStringList, вывод истории в Memo.'},
+{t:'Класс TRectangle (ширина, высота) с методами Area, Perimeter и методом Draw(Canvas), рисующим прямоугольник на Image.'},
+{t:'Список товаров: при нажатии «Добавить» создаётся объект TProduct, его наименование заносится в ListBox (Items.AddObject). При выборе строки в ListBox показываются все данные товара. Подсчитать общую стоимость склада.', hint:'ListBox1.Items.AddObject(P.Name, P); получить объект: TProduct(ListBox1.Items.Objects[ListBox1.ItemIndex]). Не забудьте освободить объекты в FormDestroy.'}
+]});
+
+LABS.push({
+id:'k3l11', course:3, num:11, rup:'3.3', title:'Наследование классов в Delphi',
+short:'Класс-потомок, inherited, виртуальные методы virtual / override, абстрактные методы, полиморфизм',
+videos:[yt('Delphi наследование классов урок'), yt('Delphi virtual override полиморфизм'), yt('Delphi абстрактный класс abstract')],
+docs:[{t:'Методы (virtual, override) — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Methods_(Delphi)'}],
+theory:`
+<p><b>Наследование</b> позволяет создать новый класс на основе существующего: потомок получает все поля и методы предка и добавляет свои. Все классы Delphi происходят от <code>TObject</code>.</p>
+@@code:inh@@
+<h4>Ключевые слова</h4>
+<div class="scroll"><table>
+<thead><tr><th>Запись</th><th>Смысл</th></tr></thead>
+<tbody>
+<tr><td><code>TCircle = class(TFigure)</code></td><td>TCircle — потомок TFigure</td></tr>
+<tr><td><code>virtual</code></td><td>метод предка, который потомки могут переопределить</td></tr>
+<tr><td><code>override</code></td><td>переопределение виртуального метода в потомке</td></tr>
+<tr><td><code>abstract</code></td><td>метод без реализации в предке — каждый потомок обязан его реализовать</td></tr>
+<tr><td><code>inherited</code></td><td>вызов одноимённого метода предка</td></tr>
+<tr><td><code>protected</code></td><td>поля и методы, доступные потомкам, но скрытые от остальных</td></tr>
+<tr><td><code>is</code> / <code>as</code></td><td>проверка типа объекта / приведение типа</td></tr>
+</tbody></table></div>
+<h4>Полиморфизм</h4>
+<p>Переменная типа предка может хранить объект любого потомка. Вызов виртуального метода выполнит версию <b>реального</b> класса объекта: один цикл по массиву <code>array of TFigure</code> вычисляет площади кругов, прямоугольников и треугольников — каждый своей формулой.</p>
+`,
+snip:{inh:`type
+  TFigure = class
+  protected
+    FName: String;
+  public
+    function Area: Real; virtual; abstract;
+    function Info: String; virtual;
+  end;
+
+  TCircle = class(TFigure)
+  private
+    FR: Real;
+  public
+    constructor Create(R: Real);
+    function Area: Real; override;
+  end;
+
+  TRectFigure = class(TFigure)
+  private
+    FA, FB: Real;
+  public
+    constructor Create(A, B: Real);
+    function Area: Real; override;
+  end;
+
+function TFigure.Info: String;
+begin
+  Result := Format('%s: площадь %.2f', [FName, Area]);
+end;
+
+constructor TCircle.Create(R: Real);
+begin
+  inherited Create;
+  FName := 'Круг';  FR := R;
+end;
+
+function TCircle.Area: Real;
+begin
+  Result := Pi * Sqr(FR);
+end;
+
+constructor TRectFigure.Create(A, B: Real);
+begin
+  inherited Create;
+  FName := 'Прямоугольник';  FA := A;  FB := B;
+end;
+
+function TRectFigure.Area: Real;
+begin
+  Result := FA * FB;
+end;`},
+examples:[
+{t:'Полиморфный список фигур', d:'Один цикл — разные формулы площади.',
+code:`procedure TForm1.btnShowClick(Sender: TObject);
+var
+  F: array[1..3] of TFigure;
+  i: Integer;
+  total: Real;
+begin
+  F[1] := TCircle.Create(2);
+  F[2] := TRectFigure.Create(3, 4);
+  F[3] := TCircle.Create(1.5);
+  total := 0;
+  Memo1.Clear;
+  try
+    for i := 1 to 3 do
+    begin
+      Memo1.Lines.Add(F[i].Info);     { вызывается Area нужного класса }
+      total := total + F[i].Area;
+    end;
+    Memo1.Lines.Add(Format('Общая площадь: %.2f', [total]));
+  finally
+    for i := 1 to 3 do F[i].Free;
+  end;
+end;`,
+form:{t:'Фигуры', i:[['b','Показать'],['m',['Круг: площадь 12,57','Прямоугольник: площадь 12,00','Круг: площадь 7,07','Общая площадь: 31,64']]]}}
+],
+tasks:[
+{t:'Дополнить иерархию фигур классом TTriangle (по трём сторонам) и виртуальным методом Perimeter у всех фигур.'},
+{t:'Иерархия TPerson (ФИО, год рождения, метод Age) → TStudent (группа, средний балл) и TTeacher (дисциплина, стаж). Метод Info переопределяется в каждом классе.'},
+{t:'TEmployee (оклад) → TManager (оклад + премия в %). Виртуальная функция Salary. Список сотрудников в ListBox, итоговый фонд оплаты труда.', form:{t:'Сотрудники', i:[['m',['Иванов (сотрудник): 250 000','Абенова (менеджер): 345 000','Ли (сотрудник): 230 000']],['r','Фонд оплаты труда: 825 000 тг.']]}},
+{t:'Добавить фигурам виртуальный метод Draw(C: TCanvas) и нарисовать все фигуры массива на Image одним циклом.'},
+{t:'С помощью оператора is подсчитать, сколько в массиве кругов и сколько прямоугольников.'}
+]});
+
+LABS.push({
+id:'k3l12', course:3, num:12, rup:'4.1', title:'Многооконное приложение: главное меню, диалоговые окна, работа с файлами',
+short:'MainMenu, PopupMenu, вторая форма, Show и ShowModal, стандартные диалоги, MessageDlg, сохранение данных',
+videos:[yt('Delphi MainMenu главное меню урок'), yt('Delphi несколько форм ShowModal'), yt('Delphi FontDialog ColorDialog MessageDlg')],
+docs:[{t:'TMainMenu — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.Menus.TMainMenu'}],
+theory:`
+<h4>Главное и контекстное меню</h4>
+<p><code>TMainMenu</code> и <code>TPopupMenu</code> (вкладка Standard). Двойной щелчок по компоненту открывает редактор меню: пункты создаются вводом <code>Caption</code>, разделитель — символ «-», горячая клавиша — свойство <code>ShortCut</code> (например Ctrl+S). Щелчок по пункту — событие <code>OnClick</code>. Контекстное меню назначается компоненту через его свойство <code>PopupMenu</code>.</p>
+<h4>Несколько форм</h4>
+<ol>
+<li><i>File → New → Form</i> — новая форма Form2 в модуле Unit2.</li>
+<li>В модуле главной формы: <i>File → Use Unit</i> (или вручную <code>uses Unit2;</code> в implementation).</li>
+<li>Показ формы: <code>Form2.Show</code> — обычное окно; <code>Form2.ShowModal</code> — модальное (пока его не закроют, главная форма недоступна).</li>
+</ol>
+@@code:modal@@
+<h4>Стандартные диалоги (вкладка Dialogs)</h4>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Назначение</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><code>TOpenDialog</code> / <code>TSaveDialog</code></td><td>выбор файла</td><td><code>FileName</code></td></tr>
+<tr><td><code>TFontDialog</code></td><td>выбор шрифта</td><td><code>Font</code></td></tr>
+<tr><td><code>TColorDialog</code></td><td>выбор цвета</td><td><code>Color</code></td></tr>
+</tbody></table></div>
+<p>Все диалоги открываются методом <code>Execute</code>, который возвращает True, если пользователь нажал OK.</p>
+<h4>Окна сообщений и подтверждение закрытия</h4>
+<p><code>MessageDlg('Сохранить изменения?', mtConfirmation, [mbYes, mbNo, mbCancel], 0)</code> возвращает <code>mrYes</code>, <code>mrNo</code> или <code>mrCancel</code>. В событии формы <code>OnCloseQuery</code> параметр <code>CanClose := False</code> отменяет закрытие.</p>
+`,
+snip:{modal:`{ на форме Form2 у кнопок OK и Отмена задано
+  свойство ModalResult = mrOk и mrCancel }
+procedure TForm1.mnuSettingsClick(Sender: TObject);
+begin
+  Form2.edName.Text := FUserName;
+  if Form2.ShowModal = mrOk then
+    FUserName := Form2.edName.Text;
+end;`},
+examples:[
+{t:'Текстовый редактор: меню, диалоги, подтверждение', d:'Memo1 (Align = alClient), MainMenu1, OpenDialog1, SaveDialog1, FontDialog1.',
+code:`procedure TForm1.mnuOpenClick(Sender: TObject);
+begin
+  if OpenDialog1.Execute then
+  begin
+    Memo1.Lines.LoadFromFile(OpenDialog1.FileName);
+    FFileName := OpenDialog1.FileName;
+    Memo1.Modified := False;
+  end;
+end;
+
+procedure TForm1.mnuSaveClick(Sender: TObject);
+begin
+  if FFileName = '' then
+    if SaveDialog1.Execute then FFileName := SaveDialog1.FileName
+    else Exit;
+  Memo1.Lines.SaveToFile(FFileName);
+  Memo1.Modified := False;
+end;
+
+procedure TForm1.mnuFontClick(Sender: TObject);
+begin
+  FontDialog1.Font := Memo1.Font;
+  if FontDialog1.Execute then Memo1.Font := FontDialog1.Font;
+end;
+
+procedure TForm1.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  if Memo1.Modified then
+    case MessageDlg('Сохранить изменения?', mtConfirmation,
+                    [mbYes, mbNo, mbCancel], 0) of
+      mrYes:    mnuSaveClick(nil);
+      mrCancel: CanClose := False;
+    end;
+end;`,
+form:{t:'Редактор — report.txt', i:[['menu',['Файл','Правка','Формат','Справка']],['m',['Отчёт по ЛР 12','Студент: Нурлан Касымов','Тема: многооконное приложение']]]}}
+],
+tasks:[
+{t:'Текстовый редактор с меню «Файл» (Создать, Открыть, Сохранить, Сохранить как, Выход), «Правка» (Вырезать, Копировать, Вставить), «Формат» (Шрифт, Цвет фона). Горячие клавиши Ctrl+N, Ctrl+O, Ctrl+S.'},
+{t:'Добавить к редактору модальную форму «О программе» (автор, группа, версия) с кнопкой OK.'},
+{t:'Запрос подтверждения при выходе, если текст был изменён (OnCloseQuery + MessageDlg).'},
+{t:'Контекстное меню для Memo: «Очистить», «Выделить всё», «Вставить дату и время».'},
+{t:'«Сборник лабораторных»: главная форма с меню, каждый пункт открывает отдельную форму с решением одной из задач ЛР 1–8 этого курса.', hint:'Это хорошая заготовка мини-проекта: каждая форма — свой модуль, главная форма подключает их в uses.'}
+]});
+
+/* ===================== 4 КУРС · ПМ 09.1 ===================== */
+
+LABS.push({
+id:'k4rev', course:4, num:0, rup:'1.1', title:'Повторение основ программирования в Delphi',
+short:'Сквозные задачи по темам 3 курса: линейные программы, ветвления, выбор, циклы, массивы',
+videos:[yt('Delphi для начинающих форма Edit Button'), yt('Delphi if case урок'), yt('Delphi циклы и массивы урок')],
+docs:[],
+theory:`
+<p>Задачи раздела охватывают материал 3 курса и выполняются в <b>оконном приложении</b>: ввод — в Edit или Memo, расчёт — по кнопке, результат — в Label. Если задача не получается, вернитесь к лабораторной работе 3 курса.</p>
+<div class="scroll"><table>
+<thead><tr><th>Задача</th><th>Тема</th><th>Где повторить</th></tr></thead>
+<tbody>
+<tr><td>1, 5</td><td>Линейные программы, ввод и вывод</td><td><a href="#k3l1">3 курс, ЛР 1</a></td></tr>
+<tr><td>2, 3</td><td>Условия и оператор case</td><td><a href="#k3l2">3 курс, ЛР 2</a></td></tr>
+<tr><td>4</td><td>Циклы</td><td><a href="#k3l3">3 курс, ЛР 3</a></td></tr>
+<tr><td>6</td><td>Одномерный массив</td><td><a href="#k3l4">3 курс, ЛР 4</a></td></tr>
+</tbody></table></div>
+@@code:tpl@@
+`,
+snip:{tpl:`{ Шаблон обработчика: ввод → расчёт → вывод }
+procedure TForm1.btnCalcClick(Sender: TObject);
+var
+  a, b, r: Real;
+begin
+  a := StrToFloat(Edit1.Text);
+  b := StrToFloat(Edit2.Text);
+  r := a * b;
+  lblResult.Caption := 'Результат: ' + FloatToStrF(r, ffFixed, 10, 2);
+end;`},
+examples:[],
+tasks:[
+{t:'Вычислить площадь параллелограмма по длине основания и высоте.', form:{t:'Площадь параллелограмма', i:[['l','Длина (см)','9'],['l','Ширина (см)','7,5'],['b','Вычислить'],['r','Площадь параллелограмма: 67,50 кв.см']]}},
+{t:'Вычислить частное двух чисел с проверкой деления на ноль.', form:{t:'Вычисление частного', i:[['l','Делимое','12'],['l','Делитель','0'],['b','Разделить'],['r','Вы ошиблись. Делитель не должен быть равен нулю.']]}},
+{t:'По номеру месяца (ComboBox или Edit) вывести время года; при недопустимом значении — «Ошибка ввода данных».', form:{t:'Время года', i:[['l','Номер месяца','11'],['b','Определить'],['r','Зима']]}},
+{t:'Вывести в Memo таблицу степеней двойки от нулевой до десятой.', form:{t:'Степени двойки', i:[['b','Показать'],['m',['2^0 = 1','2^1 = 2','2^2 = 4','…','2^10 = 1024']]]}},
+{t:'Запросить имя пользователя и поздороваться с ним.', form:{t:'Приветствие', i:[['l','Как вас зовут?','Вася'],['b','OK'],['r','Здравствуйте, Вася!']]}},
+{t:'Ввести в StringGrid массив из 5 целых чисел и подсчитать количество ненулевых элементов.', form:{t:'Ненулевые элементы', i:[['g',[['12','0','3','-1','0']],0],['b','Подсчитать'],['r','В массиве 3 ненулевых элемента']]}}
+]});
+
+LABS.push({
+id:'k4l1', course:4, num:1, rup:'1.3', title:'Сортировка массива',
+short:'Двумерные массивы в StringGrid, типовые алгоритмы обработки матриц, сортировка одномерных и двумерных массивов',
+videos:[yt('Delphi StringGrid двумерный массив'), yt('Delphi сортировка массива выбором пузырьком'), yt('Delphi StringGrid OnDrawCell цвет ячейки')],
+docs:[{t:'TStringGrid — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.Grids.TStringGrid'}],
+theory:`
+<h4>Двумерный массив</h4>
+<p>Таблица из элементов одного типа. Каждый элемент имеет два индекса: <code>A[i, j]</code>, где <b>i — номер строки</b>, <b>j — номер столбца</b>. Размер N×M: N строк и M столбцов. Если N = M, матрица квадратная и у неё есть диагонали.</p>
+@@code:decl@@
+<p>Статический массив: размер задан константами, индексы с 1. Динамический: размер задаётся во время работы через <code>SetLength</code>, индексы от 0 до n−1.</p>
+<h4>Перебор элементов — вложенные циклы</h4>
+<p>Внешний цикл (i) выбирает строку, внутренний (j) проходит её столбцы. Для обхода по столбцам циклы меняют местами.</p>
+<h4>Компонент TStringGrid (вкладка Additional)</h4>
+<div class="scroll"><table>
+<thead><tr><th>Свойство</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><code>ColCount</code> / <code>RowCount</code></td><td>число столбцов и строк</td></tr>
+<tr><td><code>FixedCols</code> / <code>FixedRows</code></td><td>серые заголовки (обычно 1)</td></tr>
+<tr><td><code>Cells[ACol, ARow]</code></td><td>текст ячейки — <b>сначала столбец, потом строка</b></td></tr>
+<tr><td><code>DefaultColWidth</code></td><td>ширина столбцов, пикселей</td></tr>
+<tr><td><code>Options → goEditing</code></td><td>разрешить ввод с клавиатуры</td></tr>
+<tr><td><code>Col</code> / <code>Row</code></td><td>текущая выделенная ячейка</td></tr>
+</tbody></table></div>
+<p>Строка 0 и столбец 0 заняты заголовками, поэтому сетка на 1 больше массива. Элемент массива <code>A[i, j]</code> выводится в ячейку <code>Cells[j, i]</code>. Для ввода используйте <code>StrToIntDef(Trim(…), 0)</code> — пустая ячейка не вызовет ошибку.</p>
+<h4>Сортировка</h4>
+<div class="scroll"><table>
+<thead><tr><th>Метод</th><th>Идея</th></tr></thead>
+<tbody>
+<tr><td>Пузырёк</td><td>соседние элементы сравниваются и меняются; за проход наибольший уходит в конец</td></tr>
+<tr><td>Выбор</td><td>минимум из оставшейся части ставится на очередное место</td></tr>
+<tr><td>Вставки</td><td>очередной элемент вставляется на своё место среди уже упорядоченных</td></tr>
+</tbody></table></div>
+<p>Двумерный массив сортируют по-разному: каждую строку отдельно; строки целиком по ключу (например, по сумме); или все элементы — переписав их в одномерный массив, отсортировав и расставив обратно в нужном порядке.</p>
+<h4>Типичные ошибки</h4>
+<div class="scroll"><table>
+<thead><tr><th>Ошибка</th><th>Как правильно</th></tr></thead>
+<tbody>
+<tr><td><code>Cells[i, j]</code></td><td>в сетке первым идёт столбец: <code>Cells[j, i]</code></td></tr>
+<tr><td><code>ColCount := M</code></td><td>забыт фиксированный столбец — нужно <code>M + 1</code></td></tr>
+<tr><td><code>StrToInt('')</code></td><td>пустая ячейка вызывает исключение — <code>StrToIntDef</code></td></tr>
+<tr><td><code>Max := 0</code></td><td>старт поиска максимума — <code>A[1, 1]</code></td></tr>
+<tr><td><code>S := 0</code> до циклов</td><td>для сумм строк обнуляйте S в начале каждой строки</td></tr>
+<tr><td><code>[0..N]</code> и <code>[1..N]</code></td><td>у динамического массива индексы с 0 — сдвиг на 1 при выводе</td></tr>
+</tbody></table></div>
+`,
+snip:{decl:`const
+  N = 4;  // строк
+  M = 5;  // столбцов
+type
+  TMatrix = array[1..N, 1..M] of Integer;
+var
+  A: TMatrix;
+  i, j: Integer;
+
+{ динамический массив }
+var
+  B: array of array of Integer;
+begin
+  SetLength(B, 4, 5);   // индексы с 0
+  B[0, 0] := 10;
+end;`},
+examples:[
+{t:'Настройка сетки, вывод и ввод матрицы', d:'Три процедуры, на которых строятся все задачи: FormCreate, ShowMatrix, ReadMatrix.',
+code:`procedure TForm1.FormCreate(Sender: TObject);
+var k: Integer;
+begin
+  SG.ColCount  := M + 1;  // +1 под заголовки
+  SG.RowCount  := N + 1;
+  SG.FixedCols := 1;
+  SG.FixedRows := 1;
+  SG.DefaultColWidth := 48;
+  SG.Options := SG.Options + [goEditing];
+  for k := 1 to M do SG.Cells[k, 0] := IntToStr(k);
+  for k := 1 to N do SG.Cells[0, k] := IntToStr(k);
+end;
+
+procedure TForm1.ShowMatrix;
+var i, j: Integer;
+begin
+  for i := 1 to N do
+    for j := 1 to M do
+      SG.Cells[j, i] := IntToStr(A[i, j]);   // A[i, j] → Cells[j, i]
+end;
+
+procedure TForm1.ReadMatrix;
+var i, j: Integer;
+begin
+  for i := 1 to N do
+    for j := 1 to M do
+      A[i, j] := StrToIntDef(Trim(SG.Cells[j, i]), 0);
+end;
+
+procedure TForm1.btnFillClick(Sender: TObject);
+var i, j: Integer;
+begin
+  Randomize;
+  for i := 1 to N do
+    for j := 1 to M do
+      A[i, j] := Random(100) - 50;   // от -50 до 49
+  ShowMatrix;
+end;`,
+form:{t:'Двумерные массивы', i:[['g',[['','1','2','3','4','5'],['1','12','-5','7','3','-8'],['2','4','15','-2','9','6'],['3','-7','3','11','-1','5'],['4','8','-3','6','14','-9']],2],['b','Заполнить','Обработать','Очистить']]}},
+{t:'Сумма элементов по строкам', d:'Суммы выводятся в дополнительный столбец сетки.',
+code:`procedure TForm1.btnCalcClick(Sender: TObject);
+var i, j, S: Integer;
+begin
+  ReadMatrix;
+  SG.ColCount := M + 2;
+  SG.Cells[M + 1, 0] := 'Сумма';
+  for i := 1 to N do
+  begin
+    S := 0;  // обнуляем для каждой строки
+    for j := 1 to M do
+      S := S + A[i, j];
+    SG.Cells[M + 1, i] := IntToStr(S);
+  end;
+end;`,
+form:{t:'Суммы строк', i:[['g',[['','1','2','3','4','5','Σ'],['1','12','-5','7','3','-8','9'],['2','4','15','-2','9','6','32'],['3','-7','3','11','-1','5','11'],['4','8','-3','6','14','-9','16']],2]]}},
+{t:'Максимум и его позиция', d:'Начальное значение берётся из самой матрицы, найденная ячейка выделяется в сетке.',
+code:`Max := A[1, 1]; iMax := 1; jMax := 1;
+for i := 1 to N do
+  for j := 1 to M do
+    if A[i, j] > Max then
+    begin
+      Max  := A[i, j];
+      iMax := i;
+      jMax := j;
+    end;
+lblResult.Caption := Format('Max = %d, строка %d, столбец %d',
+  [Max, iMax, jMax]);
+SG.Col := jMax; SG.Row := iMax;   // выделить ячейку`,
+form:{t:'Максимум', i:[['g',[['','1','2','3','4','5'],['1','12','-5','7','3','-8'],['2','4','*15','-2','9','6'],['3','-7','3','11','-1','5'],['4','8','-3','6','14','-9']],2],['r','Max = 15, строка 2, столбец 2']]}},
+{t:'Диагонали квадратной матрицы K×K', d:'Главная: i = j; побочная: i + j = K + 1. Один цикл — второй индекс вычисляется.',
+code:`SumMain := 0; SumSide := 0;
+for i := 1 to K do
+begin
+  SumMain := SumMain + C[i, i];
+  SumSide := SumSide + C[i, K - i + 1];
+end;
+{ для матрицы 1..25 по строкам: главная 1+7+13+19+25 = 65,
+  побочная 5+9+13+17+21 = 65 }`, form:null},
+{t:'Транспонирование', d:'Обмен только выше диагонали: иначе каждая пара поменяется дважды и матрица вернётся к исходной.',
+code:`for i := 1 to K - 1 do
+  for j := i + 1 to K do
+  begin
+    t := C[i, j];
+    C[i, j] := C[j, i];
+    C[j, i] := t;
+  end;
+ShowMatrix;`,
+form:{t:'Транспонирование', i:[['g',[['1','4','7'],['2','5','8'],['3','6','9']],0]]}},
+{t:'Отрицательные числа: подсчёт и подсветка ячеек', d:'Событие OnDrawCell закрашивает ячейки с отрицательными значениями.',
+code:`Cnt := 0;
+for i := 1 to N do
+  for j := 1 to M do
+    if A[i, j] < 0 then
+      Inc(Cnt);
+
+procedure TForm1.SGDrawCell(Sender: TObject;
+  ACol, ARow: Integer; Rect: TRect;
+  State: TGridDrawState);
+begin
+  if (ACol = 0) or (ARow = 0) then Exit;
+  if StrToIntDef(SG.Cells[ACol, ARow], 0) < 0
+  then SG.Canvas.Brush.Color := $00C0C0FF
+  else SG.Canvas.Brush.Color := clWindow;
+  SG.Canvas.FillRect(Rect);
+  SG.Canvas.TextOut(Rect.Left + 4,
+    Rect.Top + 4, SG.Cells[ACol, ARow]);
+end;`,
+form:{t:'Отрицательные', i:[['g',[['12','!-5','7','3','!-8'],['4','15','!-2','9','6'],['!-7','3','11','!-1','5'],['8','!-3','6','14','!-9']],0],['r','Cnt = 7']]}},
+{t:'Сортировка каждой строки матрицы', d:'Сортировка выбором внутри строки i.',
+code:`procedure TForm1.btnSortRowsClick(Sender: TObject);
+var i, j, k, jmin, t: Integer;
+begin
+  ReadMatrix;
+  for i := 1 to N do
+    for j := 1 to M - 1 do
+    begin
+      jmin := j;
+      for k := j + 1 to M do
+        if A[i, k] < A[i, jmin] then jmin := k;
+      t := A[i, j];  A[i, j] := A[i, jmin];  A[i, jmin] := t;
+    end;
+  ShowMatrix;
+end;`,
+form:{t:'Сортировка строк', i:[['g',[['-8','-5','3','7','12'],['-2','4','6','9','15'],['-7','-1','3','5','11'],['-9','-3','6','8','14']],0]]}}
+],
+groups:[{from:0, t:'Задания из презентации «Двумерные массивы»'},{from:7, t:'Задания на сортировку и обработку матриц'}],
+tasks:[
+{t:'Заполнить матрицу 5×6 случайными числами от −20 до 20 и вывести её в StringGrid.', level:'базовый', hint:'Random(41) − 20.'},
+{t:'Найти сумму каждого столбца и вывести её в дополнительную строку сетки.', level:'базовый', hint:'Внешний цикл по j, внутренний по i; RowCount := N + 2.'},
+{t:'Найти минимальный элемент и выделить его ячейку в сетке.', level:'средний'},
+{t:'В квадратной матрице 6×6 найти произведение элементов главной диагонали.', level:'средний', hint:'Произведение может быть большим — используйте Int64.'},
+{t:'Заменить все отрицательные элементы нулями и показать результат во второй сетке.', level:'повышенный'},
+{t:'Поменять местами строки с максимальной и минимальной суммой.', level:'повышенный'},
+{t:'Домашнее задание: ввод матрицы 4×4 в StringGrid вручную, вывод сумм элементов выше и ниже главной диагонали. Код загрузить на GitHub.', form:{t:'Суммы относительно диагонали', i:[['g',[['','1','2','3','4'],['1','2','5','1','7'],['2','3','4','8','2'],['3','6','1','9','3'],['4','4','2','5','1']],2],['b','Вычислить'],['r','Выше диагонали: 26   Ниже: 21']]}, hint:'Выше главной: j > i, ниже: j < i.'},
+{t:'Создать двумерный массив, записать в него таблицу умножения и вывести в StringGrid.'},
+{t:'Сформировать случайно массив B[7,7] из чисел от −10 до 20. Найти произведение ненулевых элементов каждого столбца и поместить его в массив Y. Найти максимум Y. Вывести B, Y и максимум.', hint:'Y — Int64; вывод Y — дополнительной строкой сетки.'},
+{t:'Упорядочить двумерный массив по спирали по часовой стрелке: наименьший элемент — в левом верхнем углу, далее по возрастанию по спирали к центру.', form:{t:'Спираль', i:[['g',[['-12','-11','-10','-9','-8'],['3','4','5','6','-7'],['2','11','12','7','-6'],['1','10','9','8','-5'],['0','-1','-2','-3','-4']],0]]}, hint:'1) Переписать матрицу в одномерный массив; 2) отсортировать; 3) расставить по спирали: четыре границы top, bottom, left, right сужаются после каждого витка.'}
+]});
+
+LABS.push({
+id:'k4l2', course:4, num:2, rup:'1.5', title:'Обработка строк',
+short:'Тип String, посимвольная обработка, Pos, Copy, Delete, Insert, StringReplace, шифрование',
+videos:[yt('Delphi работа со строками Pos Copy Delete'), yt('Delphi StringReplace Trim урок'), yt('Delphi шифр Цезаря строка')],
+docs:[{t:'Строковые типы — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/String_Types_(Delphi)'}],
+theory:`
+<p>Строка <code>String</code> — последовательность символов; к символу обращаются по номеру: <code>s[1]</code> — первый, <code>s[Length(s)]</code> — последний. Строки складываются знаком <code>+</code> и сравниваются как слова в словаре.</p>
+<div class="scroll"><table>
+<thead><tr><th>Запись</th><th>Что делает</th><th>Пример</th></tr></thead>
+<tbody>
+<tr><td><code>Length(s)</code></td><td>длина</td><td><code>Length('Зима')</code> → 4</td></tr>
+<tr><td><code>Pos(sub, s)</code></td><td>позиция подстроки, 0 — не найдена</td><td><code>Pos('ма', 'Зима')</code> → 3</td></tr>
+<tr><td><code>Copy(s, p, n)</code></td><td>n символов с позиции p</td><td><code>Copy('Delphi', 1, 3)</code> → 'Del'</td></tr>
+<tr><td><code>Delete(s, p, n)</code></td><td>удалить n символов с позиции p</td><td><code>Delete(s, 1, 2)</code></td></tr>
+<tr><td><code>Insert(sub, s, p)</code></td><td>вставить подстроку</td><td><code>Insert('!', s, 5)</code></td></tr>
+<tr><td><code>AnsiUpperCase / AnsiLowerCase</code></td><td>регистр, включая русские буквы</td><td><code>'зима'</code> → 'ЗИМА'</td></tr>
+<tr><td><code>Trim / TrimLeft / TrimRight</code></td><td>убрать пробелы по краям</td><td><code>TrimLeft('  ab')</code> → 'ab'</td></tr>
+<tr><td><code>StringReplace(s, a, b, [rfReplaceAll])</code></td><td>заменить все вхождения</td><td>—</td></tr>
+<tr><td><code>Ord(c)</code> / <code>Chr(n)</code></td><td>код символа / символ по коду</td><td><code>Ord('A')</code> → 65</td></tr>
+</tbody></table></div>
+@@code:loop@@
+<div class="note"><b>Замена в цикле.</b> <code>while Pos(s2, s1) &gt; 0 do …</code> зациклится, если новая строка содержит старую («а» → «аа»). Собирайте результат в новую строку, отрезая обработанную часть исходной.</div>
+`,
+snip:{loop:`k := 0;
+for i := 1 to Length(s) do
+  if Pos(s[i], 'аеёиоуыэюяАЕЁИОУЫЭЮЯ') > 0 then
+    Inc(k);                      { подсчёт гласных }`},
+examples:[
+{t:'Строка задом наперёд и подсчёт слов', d:'Слова разделены одним или несколькими пробелами.',
+code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  s, r: String;
+  i, words: Integer;
+  inWord: Boolean;
+begin
+  s := Edit1.Text;
+  r := '';
+  for i := Length(s) downto 1 do r := r + s[i];
+  words := 0;  inWord := False;
+  for i := 1 to Length(s) do
+    if s[i] <> ' ' then
+    begin
+      if not inWord then Inc(words);
+      inWord := True;
+    end
+    else inWord := False;
+  Label2.Caption := 'Наоборот: ' + r;
+  Label3.Caption := 'Слов: ' + IntToStr(words);
+end;`,
+form:{t:'Строки', i:[['l','Строка','Наступила зима'],['b','Обработать'],['r','Наоборот: амиз алипутсаН   Слов: 2']]}},
+{t:'Разбор ФИО', d:'Pos находит пробел, Copy вырезает слово, Delete убирает обработанную часть.',
+code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  s, fam, name: String;
+  p: Integer;
+begin
+  s := Trim(Edit1.Text);
+  p := Pos(' ', s);
+  fam := Copy(s, 1, p - 1);
+  Delete(s, 1, p);
+  name := Trim(s);
+  Label2.Caption := 'Инициалы: ' + name[1] + '. ' + fam;
+end;`,
+form:{t:'ФИО', i:[['l','Фамилия Имя','Абаев Ерлан'],['b','Разобрать'],['r','Инициалы: Е. Абаев']]}}
+],
+tasks:[
+{t:'Даны три строки (три Edit). Заменить все вхождения второй строки в первой на третью. Пример: «Наступила Зима.», «Зима», «Весна» → «Наступила Весна.»', form:{t:'Замена подстроки', i:[['l','Текст','Наступила Зима.'],['l','Найти','Зима'],['l','Заменить на','Весна'],['b','Заменить'],['r','Наступила Весна.']]}, hint:'Решите вручную через Pos, Copy и Delete; для проверки сравните с StringReplace.'},
+{t:'Удалить начальные пробелы из строки, введённой в Edit. Результат вывести в квадратных скобках, чтобы были видны пробелы.', hint:'while (Length(s) > 0) and (s[1] = \' \') do Delete(s, 1, 1);'},
+{t:'Зашифровать строку, заменив каждый символ следующим по коду, и расшифровать обратно.', form:{t:'Шифрование', i:[['l','Исходная строка','Delphi 7'],['b','Зашифровать','Расшифровать'],['r','Efmqij!8']]}, hint:'s[i] := Chr(Ord(s[i]) + 1); для расшифровки — минус 1.'}
+]});
+
+LABS.push({
+id:'k4l3', course:4, num:3, rup:'1.7', title:'Работа с файлами',
+short:'Записи (record), типизированные файлы, Seek и FileSize, хранение и редактирование данных программы',
+videos:[yt('Delphi record запись тип урок'), yt('Delphi типизированный файл file of record'), yt('Delphi Seek FileSize типизированный файл')],
+docs:[{t:'Файловые типы — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Structured_Types_(Delphi)'}],
+theory:`
+<h4>Запись (record)</h4>
+<p>Запись объединяет разнотипные данные об одном объекте: студент — фамилия, группа, средний балл. Поля записи выбираются через точку: <code>St.Fam</code>.</p>
+@@code:rec@@
+<p>Для типизированного файла строки в записи задаются с длиной — <code>String[30]</code>, иначе размер записи неизвестен.</p>
+<h4>Типизированный файл</h4>
+<p>Файл <code>file of TStudentRec</code> хранит записи одинакового размера подряд. Его нельзя читать Блокнотом, зато можно сразу перейти к записи с нужным номером.</p>
+<div class="scroll"><table>
+<thead><tr><th>Процедура / функция</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><code>Rewrite(f)</code> / <code>Reset(f)</code></td><td>создать / открыть (в типизированном файле Reset разрешает и чтение, и запись)</td></tr>
+<tr><td><code>Write(f, r)</code> / <code>Read(f, r)</code></td><td>записать / прочитать одну запись</td></tr>
+<tr><td><code>FileSize(f)</code></td><td>количество записей</td></tr>
+<tr><td><code>Seek(f, n)</code></td><td>перейти к записи n (нумерация с 0)</td></tr>
+<tr><td><code>FilePos(f)</code></td><td>номер текущей записи</td></tr>
+</tbody></table></div>
+<p>Добавление в конец: <code>Seek(f, FileSize(f)); Write(f, r);</code>. Изменение записи k: <code>Seek(f, k); Write(f, r);</code>.</p>
+<div class="note"><b>Текстовый или типизированный?</b> Текстовый файл удобен для обмена и отчётов (открывается везде). Типизированный — для хранения данных самой программы: быстрый доступ к записи по номеру и редактирование «на месте».</div>
+`,
+snip:{rec:`type
+  TStudentRec = record
+    Fam:   String[30];
+    Group: String[10];
+    Ball:  Real;
+  end;
+var
+  f: file of TStudentRec;
+  St: TStudentRec;`},
+examples:[
+{t:'Добавление записи и вывод всего файла в StringGrid', d:'Файл students.dat создаётся при первом добавлении.',
+code:`const
+  FName = 'students.dat';
+
+procedure TForm1.btnAddClick(Sender: TObject);
+var
+  f: file of TStudentRec;
+  St: TStudentRec;
+begin
+  St.Fam := edFam.Text;
+  St.Group := edGroup.Text;
+  St.Ball := StrToFloat(edBall.Text);
+  AssignFile(f, FName);
+  if FileExists(FName) then Reset(f) else Rewrite(f);
+  try
+    Seek(f, FileSize(f));
+    Write(f, St);
+  finally
+    CloseFile(f);
+  end;
+  ShowAll;
+end;
+
+procedure TForm1.ShowAll;
+var
+  f: file of TStudentRec;
+  St: TStudentRec;
+  r: Integer;
+begin
+  SG.RowCount := 2;
+  SG.Cells[0, 0] := 'Фамилия';  SG.Cells[1, 0] := 'Группа';  SG.Cells[2, 0] := 'Балл';
+  if not FileExists(FName) then Exit;
+  AssignFile(f, FName);
+  Reset(f);
+  try
+    SG.RowCount := FileSize(f) + 1;
+    r := 0;
+    while not Eof(f) do
+    begin
+      Read(f, St);
+      Inc(r);
+      SG.Cells[0, r] := St.Fam;
+      SG.Cells[1, r] := St.Group;
+      SG.Cells[2, r] := FormatFloat('0.00', St.Ball);
+    end;
+  finally
+    CloseFile(f);
+  end;
+end;`,
+form:{t:'Студенты', i:[['l','Фамилия','Омарова'],['l','Группа','24ИС-1'],['l','Балл','4,6'],['b','Добавить'],['g',[['Фамилия','Группа','Балл'],['Касымов','24ИС-1','4,20'],['Ли','24ИС-1','3,85'],['Омарова','24ИС-1','4,60']],1]]}}
+],
+tasks:[
+{t:'Создать программу «Студенты» по примеру: добавление записей в типизированный файл и вывод всех записей в StringGrid.'},
+{t:'Добавить поиск по фамилии: найденная строка выделяется в сетке, данные выводятся в поля Edit.'},
+{t:'Редактирование: выбранная в сетке запись изменяется и сохраняется на своё место в файле (Seek + Write).', hint:'Номер записи = SG.Row − 1.'},
+{t:'Подсчитать средний балл группы и количество студентов с баллом выше 4,0; сформировать текстовый отчёт report.txt.'},
+{t:'Удаление записи: переписать все записи, кроме удаляемой, во временный файл, затем заменить им исходный (DeleteFile, RenameFile).'}
+]});
+
+LABS.push({
+id:'k4l4', course:4, num:4, rup:'2.2', title:'Поиск и исправление ошибок',
+short:'Отладчик Delphi на практике: точки останова, пошаговое выполнение, Watch; разбор программ с ошибками',
+videos:[yt('Delphi отладчик Watch breakpoint'), yt('Delphi пошаговая отладка F7 F8'), yt('поиск логических ошибок в программе отладка')],
+docs:[{t:'Отладка в RAD Studio — справка Embarcadero', u:'https://docwiki.embarcadero.com/RADStudio/Sydney/en/Debugging_Applications_Index'}],
+theory:`
+<p>В этой работе вы получаете программы, которые компилируются, но работают неправильно, и находите ошибки с помощью отладчика, а не «на глаз».</p>
+<h4>Порядок поиска ошибки</h4>
+<ol>
+<li><b>Воспроизвести</b>: подобрать входные данные, на которых ответ неверный, и заранее посчитать правильный ответ вручную.</li>
+<li><b>Локализовать</b>: поставить точку останова (<code>F5</code>) в начале подозрительного участка и запустить (<code>F9</code>).</li>
+<li><b>Наблюдать</b>: пройти код по шагам (<code>F8</code> / <code>F7</code>), следя за переменными в окне Watch (<code>Ctrl+F5</code>).</li>
+<li><b>Исправить</b> и <b>проверить</b> на тех же данных и на граничных значениях.</li>
+</ol>
+<h4>Частые логические ошибки</h4>
+<div class="scroll"><table>
+<thead><tr><th>Ошибка</th><th>Признак</th></tr></thead>
+<tbody>
+<tr><td>Сумма обнуляется внутри цикла</td><td>результат равен последнему слагаемому</td></tr>
+<tr><td>Неверная граница цикла (<code>&lt;</code> вместо <code>&lt;=</code>, <code>n-1</code> вместо <code>n</code>)</td><td>не учитывается первый или последний элемент</td></tr>
+<tr><td>Целочисленное деление вместо дробного</td><td>среднее без дробной части</td></tr>
+<tr><td>Старт поиска максимума с 0</td><td>неверно для отрицательных чисел</td></tr>
+<tr><td>Перепутаны индексы <code>Cells[i, j]</code></td><td>матрица «повёрнута»</td></tr>
+<tr><td>Нет <code>begin … end</code> у цикла или условия</td><td>в цикле выполняется только первый оператор</td></tr>
+</tbody></table></div>
+<h4>Дополнительные инструменты</h4>
+<ul>
+<li><b>Условная точка останова</b>: правый щелчок по точке → <i>Breakpoint Properties</i> → Condition, например <code>i = 7</code>.</li>
+<li><b>Отладочный вывод</b>: <code>OutputDebugString(PChar('i=' + IntToStr(i)))</code> — сообщения видны в окне Event Log.</li>
+<li><b>Assert</b>: <code>Assert(n &gt; 0, 'n должно быть положительным')</code> — проверка предположения в коде.</li>
+</ul>
+`,
+snip:{},
+examples:[],
+tasks:[
+{t:'Программа должна выводить среднее арифметическое элементов Memo (целые числа), но для 1, 2 выдаёт 1 вместо 1,5. Найдите и исправьте ошибку.', code:`procedure TForm1.Button1Click(Sender: TObject);
+var
+  i, s, n: Integer;
+begin
+  n := Memo1.Lines.Count;
+  s := 0;
+  for i := 0 to n - 1 do
+    s := s + StrToInt(Memo1.Lines[i]);
+  Label1.Caption := IntToStr(s div n);
+end;`, hint:'Нужен вещественный результат и защита от n = 0.'},
+{t:'Поиск максимума массива работает неверно, если все числа отрицательные. Найдите ошибку и исправьте.', code:`max := 0;
+for i := 1 to N do
+  if a[i] > max then max := a[i];
+Label1.Caption := IntToStr(max);`},
+{t:'Программа должна выводить таблицу умножения в StringGrid, но строки и столбцы перепутаны, а последний столбец пустой. Исправьте две ошибки.', code:`SG.ColCount := 9;  SG.RowCount := 10;
+for i := 1 to 9 do
+  for j := 1 to 9 do
+    SG.Cells[i, j] := IntToStr(i * j);`},
+{t:'Подсчёт количества чётных чисел даёт ответ больше, чем чисел в массиве. Найдите причину.', code:`k := 0;
+for i := 1 to N do
+  if a[i] mod 2 = 0 then
+    Memo1.Lines.Add(IntToStr(a[i]));
+    Inc(k);
+Label1.Caption := 'Чётных: ' + IntToStr(k);`, hint:'Посмотрите, какие операторы на самом деле относятся к if.'},
+{t:'Сортировка «пузырьком» иногда оставляет массив неупорядоченным, а иногда вызывает ошибку Range check error. С помощью пошаговой отладки найдите обе ошибки.', code:`for i := 1 to N do
+  for j := 1 to N - 1 do
+    if a[j] > a[j + 1] then
+    begin
+      a[j] := a[j + 1];
+      a[j + 1] := a[j];
+    end;`, hint:'Проверьте обмен значениями в окне Watch: что происходит с a[j] и a[j+1] после двух присваиваний?'},
+{t:'Для каждой исправленной программы оформить в отчёте: входные данные, ожидаемый и полученный результат, найденная ошибка, исправление.'}
+]});
+
+LABS.push({
+id:'k4l5', course:4, num:5, rup:'2.4', title:'Обработка ошибок ввода данных',
+short:'Проверка ввода: TryStrToInt, StrToIntDef, фильтр OnKeyPress, MaskEdit, SpinEdit; исключения try…except',
+videos:[yt('Delphi проверка ввода OnKeyPress только цифры'), yt('Delphi TryStrToInt TryStrToFloat'), yt('Delphi MaskEdit маска ввода')],
+docs:[{t:'TMaskEdit — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.Mask.TMaskEdit'}],
+theory:`
+<p>Пользователь может ввести что угодно. Надёжная программа <b>не падает</b>, объясняет, что не так, и показывает, какое поле исправить.</p>
+<h4>Три уровня защиты</h4>
+<div class="scroll"><table>
+<thead><tr><th>Уровень</th><th>Средства</th></tr></thead>
+<tbody>
+<tr><td>Не дать ввести лишнее</td><td>фильтр клавиш <code>OnKeyPress</code>, <code>TMaskEdit</code>, <code>TSpinEdit</code>, <code>TComboBox</code> со списком, <code>MaxLength</code></td></tr>
+<tr><td>Проверить перед расчётом</td><td><code>TryStrToInt</code>, <code>TryStrToFloat</code>, проверка диапазона и пустых полей</td></tr>
+<tr><td>Перехватить непредвиденное</td><td><code>try … except on E: Exception do</code></td></tr>
+</tbody></table></div>
+@@code:try@@
+<h4>Фильтр клавиш</h4>
+@@code:key@@
+<p><code>#8</code> — клавиша Backspace. Присвоение <code>Key := #0</code> отменяет нажатие.</p>
+<div class="note"><b>Подсказка пользователю.</b> Подсвечивайте неверное поле (<code>Edit1.Color := $00C0C0FF</code>), возвращайте в него фокус (<code>SetFocus</code>) и пишите, что именно ожидается: «Введите целое число от 1 до 12», а не «Ошибка».</div>
+`,
+snip:{try:`if not TryStrToInt(Edit1.Text, n) then
+begin
+  ShowMessage('Введите целое число');
+  Edit1.SetFocus;
+  Exit;
+end;
+if (n < 1) or (n > 12) then
+begin
+  ShowMessage('Номер месяца — от 1 до 12');
+  Exit;
+end;`, key:`procedure TForm1.Edit1KeyPress(Sender: TObject; var Key: Char);
+begin
+  if not (Key in ['0'..'9', #8]) then
+    Key := #0;                 { запретить всё, кроме цифр и Backspace }
+end;`},
+examples:[
+{t:'Проверка всех полей формы одной функцией', d:'Функция проверяет поле, подсвечивает его и возвращает результат.',
+code:`function TForm1.ReadNum(E: TEdit; const Name: String;
+  MinV, MaxV: Real; var V: Real): Boolean;
+begin
+  Result := TryStrToFloat(Trim(E.Text), V) and (V >= MinV) and (V <= MaxV);
+  if Result then
+    E.Color := clWindow
+  else
+  begin
+    E.Color := $00C0C0FF;
+    E.SetFocus;
+    lblError.Caption := Format('%s: число от %g до %g', [Name, MinV, MaxV]);
+  end;
+end;
+
+procedure TForm1.btnCalcClick(Sender: TObject);
+var
+  h, w: Real;
+begin
+  lblError.Caption := '';
+  if not ReadNum(edHeight, 'Рост', 50, 250, h) then Exit;
+  if not ReadNum(edWeight, 'Вес', 20, 300, w) then Exit;
+  lblResult.Caption := Format('ИМТ: %.1f', [w / Sqr(h / 100)]);
+end;`,
+form:{t:'Индекс массы тела', i:[['l','Рост (см)','175'],['l','Вес (кг)','abc','err'],['b','Рассчитать'],['r','Вес: число от 20 до 300']]}}
+],
+tasks:[
+{t:'Защитить калькулятор (3 курс, ЛР 2) от всех ошибок ввода: пустые поля, буквы, деление на ноль, не выбрана операция.'},
+{t:'Поле ввода, в которое можно набрать только целое число со знаком минус в начале (фильтр OnKeyPress).', hint:'Минус разрешён, только если курсор в начале строки (SelStart = 0) и минуса ещё нет.'},
+{t:'Ввод даты рождения через TMaskEdit (маска !99/99/0000;1;_) с проверкой корректности даты (TryStrToDate) и выводом возраста.'},
+{t:'Форма регистрации: ФИО (не пустое), e-mail (есть @ и точка после него), телефон (MaskEdit), возраст (SpinEdit 14–100). Кнопка «Зарегистрировать» активна только когда все поля корректны.', form:{t:'Регистрация', i:[['l','ФИО','Смагулов Арман'],['l','E-mail','arman@mail.kz'],['l','Телефон','+7 (700) 555-12-34'],['b','Зарегистрировать'],['r','Данные приняты']]}, hint:'Проверку вызывайте в OnChange каждого поля и меняйте btnReg.Enabled.'},
+{t:'Программа чтения чисел из файла (3 курс, ЛР 6): некорректные строки пропускаются, а их номера выводятся в отдельный список.'}
+]});
+
+LABS.push({
+id:'k4l6', course:4, num:6, rup:'3.2', title:'Приложение с таблицей данных',
+short:'Компоненты для работы с данными: ADOConnection, ADOTable, DataSource, DBGrid, DBEdit, DBNavigator; база Access',
+videos:[yt('Delphi подключение базы Access ADOConnection'), yt('Delphi DBGrid DBNavigator ADOTable урок'), yt('Delphi DataModule модуль данных')],
+docs:[{t:'TADOConnection — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Data.Win.ADODB.TADOConnection'},{t:'TDBGrid — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Vcl.DBGrids.TDBGrid'}],
+theory:`
+<p>Delphi подключается к базе Microsoft Access через технологию <b>ADO</b> (вкладка палитры <i>ADO</i>, в новых версиях — <i>dbGo</i>). Связь строится цепочкой компонентов:</p>
+<div class="chain"><span>База .mdb / .accdb</span><span>ADOConnection</span><span>ADOTable / ADOQuery</span><span>DataSource</span><span>DBGrid, DBEdit, DBNavigator</span></div>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Вкладка</th><th>Главные свойства</th></tr></thead>
+<tbody>
+<tr><td><code>TADOConnection</code></td><td>ADO</td><td><code>ConnectionString</code>, <code>LoginPrompt = False</code>, <code>Connected = True</code></td></tr>
+<tr><td><code>TADOTable</code></td><td>ADO</td><td><code>Connection</code>, <code>TableName</code>, <code>Active = True</code></td></tr>
+<tr><td><code>TDataSource</code></td><td>Data Access</td><td><code>DataSet</code> — связывает таблицу с визуальными компонентами</td></tr>
+<tr><td><code>TDBGrid</code></td><td>Data Controls</td><td><code>DataSource</code> — таблица на форме</td></tr>
+<tr><td><code>TDBEdit</code></td><td>Data Controls</td><td><code>DataSource</code>, <code>DataField</code> — поле текущей записи</td></tr>
+<tr><td><code>TDBNavigator</code></td><td>Data Controls</td><td>кнопки перехода, добавления, удаления, сохранения</td></tr>
+</tbody></table></div>
+<h4>Провайдер</h4>
+<ul>
+<li>Файл <b>.mdb</b> — <code>Microsoft.Jet.OLEDB.4.0</code>.</li>
+<li>Файл <b>.accdb</b> — <code>Microsoft.ACE.OLEDB.12.0</code>; разрядность провайдера должна совпадать с разрядностью программы.</li>
+</ul>
+<h4>Модуль данных</h4>
+<p>Невизуальные компоненты удобно разместить на модуле данных (<i>File → New → Data Module</i>, имя <code>DM</code>). На любой форме к ним обращаются как <code>DM.DSAbitur</code>, подключив модуль в <code>uses</code>.</p>
+`,
+snip:{},
+examples:[
+{t:'Подключение к базе из кода', d:'База abitur.mdb лежит рядом с exe-файлом — программа работает на любом компьютере.',
+code:`procedure TDM.DataModuleCreate(Sender: TObject);
+begin
+  ADOConnection1.ConnectionString :=
+    'Provider=Microsoft.Jet.OLEDB.4.0;' +
+    'Data Source=' + ExtractFilePath(ParamStr(0)) + 'abitur.mdb;' +
+    'Persist Security Info=False';
+  ADOConnection1.LoginPrompt := False;
+  ADOConnection1.Connected := True;
+  ADOTAbitur.TableName := 'Abitur';
+  ADOTAbitur.Active := True;
+end;`,
+form:{t:'Абитуриенты', i:[['nav'],['g',[['Fam','Imya','ShifrSpec','Ball'],['Ахметов','Данияр','06130100','78'],['Бекова','Алия','06130100','85'],['Ким','Виктор','07130200','64']],1]]}}
+],
+tasks:[
+{t:'Создать в Access базу abitur.mdb с таблицами Abitur (Kod — счётчик, Fam, Imya, Otch, DataRojd, ShifrSpec, Ball) и ShifrSpec (ShifrSpec, NameSpec). Заполнить 8–10 записей.'},
+{t:'Создать в Delphi модуль данных DM. Поместить на него ADOConnection1 (палитра ADO) и связать с базой через провайдер Microsoft.Jet.OLEDB.4.0; LoginPrompt = False, Connected = True.'},
+{t:'Добавить ADOTable: Connection = ADOConnection1, TableName = Abitur, Active = True; переименовать в ADOTAbitur. Аналогично ADOTShifrSpec.'},
+{t:'Добавить DataSource (палитра Data Access): DSAbitur (DataSet = ADOTAbitur) и DSShifrSpec (DataSet = ADOTShifrSpec).'},
+{t:'На главную форму поместить Label с русскими названиями полей таблицы «Абитуриент» и рядом — DBEdit (Data Controls): DataSource = DM.DSAbitur, DataField — нужное поле.'},
+{t:'Добавить DBNavigator и DBGrid, связать с DM.DSAbitur. Проверить перемещение по записям, добавление, удаление и сохранение.'}
+]});
+
+LABS.push({
+id:'k4l7', course:4, num:7, rup:'3.4', title:'Программа учёта с базой данных',
+short:'SQL-запросы через ADOQuery: поиск, фильтр, сортировка, итоги; добавление записей из формы; связь таблиц',
+videos:[yt('Delphi ADOQuery SQL запрос параметры'), yt('Delphi поиск в базе данных Access'), yt('Delphi DBLookupComboBox')],
+docs:[{t:'TADOQuery — справка Embarcadero', u:'https://docwiki.embarcadero.com/Libraries/Rio/en/Data.Win.ADODB.TADOQuery'}],
+theory:`
+<p>Программа учёта не только показывает таблицу, но и отвечает на вопросы: найти, отобрать, подсчитать. Для этого используют компонент <code>TADOQuery</code> и язык SQL.</p>
+<h4>Основные запросы</h4>
+@@code:sql@@
+<div class="scroll"><table>
+<thead><tr><th>Метод / свойство</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><code>SQL.Text</code></td><td>текст запроса</td></tr>
+<tr><td><code>Parameters.ParamByName('p').Value</code></td><td>значение параметра <code>:p</code></td></tr>
+<tr><td><code>Open</code></td><td>выполнить запрос с результатом (SELECT)</td></tr>
+<tr><td><code>ExecSQL</code></td><td>выполнить запрос без результата (INSERT, UPDATE, DELETE)</td></tr>
+<tr><td><code>FieldByName('Ball').AsFloat</code></td><td>значение поля текущей записи</td></tr>
+<tr><td><code>RecordCount</code></td><td>количество записей в результате</td></tr>
+</tbody></table></div>
+<div class="note"><b>Параметры, а не склейка строк.</b> Не вставляйте текст из Edit прямо в SQL — апостроф в фамилии (О'Нил) сломает запрос, а злоумышленник может изменить его смысл (SQL-инъекция). Используйте параметры <code>:p</code>. В запросах через ADO шаблон LIKE пишется со знаком <code>%</code>, а не <code>*</code>, как в самом Access.</div>
+`,
+snip:{sql:`SELECT * FROM Abitur WHERE Fam LIKE :p ORDER BY Fam
+SELECT * FROM Abitur WHERE Ball >= :minBall
+SELECT AVG(Ball) AS Sr, COUNT(*) AS Cnt FROM Abitur
+SELECT a.Fam, s.NameSpec
+  FROM Abitur a INNER JOIN ShifrSpec s ON a.ShifrSpec = s.ShifrSpec
+INSERT INTO Abitur (Fam, Imya, Ball) VALUES (:f, :i, :b)`},
+examples:[
+{t:'Поиск по фамилии', d:'Результат запроса сразу отображается в DBGrid (DataSource → ADOQuery1).',
+code:`procedure TForm1.btnFindClick(Sender: TObject);
+begin
+  ADOQuery1.Close;
+  ADOQuery1.SQL.Text :=
+    'SELECT * FROM Abitur WHERE Fam LIKE :p ORDER BY Fam';
+  ADOQuery1.Parameters.ParamByName('p').Value := Edit1.Text + '%';
+  ADOQuery1.Open;
+  Label1.Caption := 'Найдено: ' + IntToStr(ADOQuery1.RecordCount);
+end;`,
+form:{t:'Поиск', i:[['l','Фамилия','Б'],['b','Найти'],['g',[['Fam','Imya','Ball'],['Бекова','Алия','85'],['Бойко','Олег','71']],1],['r','Найдено: 2']]}},
+{t:'Итоги одним запросом', d:'Средний балл и количество абитуриентов.',
+code:`procedure TForm1.btnStatClick(Sender: TObject);
+begin
+  ADOQuery2.Close;
+  ADOQuery2.SQL.Text :=
+    'SELECT AVG(Ball) AS Sr, COUNT(*) AS Cnt FROM Abitur';
+  ADOQuery2.Open;
+  lblStat.Caption := Format('Абитуриентов: %d, средний балл: %.1f',
+    [ADOQuery2.FieldByName('Cnt').AsInteger,
+     ADOQuery2.FieldByName('Sr').AsFloat]);
+end;`,
+form:{t:'Итоги', i:[['b','Итоги'],['r','Абитуриентов: 10, средний балл: 74,3']]}},
+{t:'Добавление записи из полей формы', d:'Append открывает новую запись, Post сохраняет её.',
+code:`procedure TForm1.btnAddClick(Sender: TObject);
+begin
+  with DM.ADOTAbitur do
+  begin
+    Append;
+    FieldByName('Fam').AsString := edFam.Text;
+    FieldByName('Imya').AsString := edImya.Text;
+    FieldByName('Ball').AsInteger := StrToInt(edBall.Text);
+    Post;
+  end;
+end;`, form:null}
+],
+tasks:[
+{t:'Добавить к приложению из ЛР 6 поле поиска по фамилии с кнопкой «Найти» (ADOQuery с параметром) и кнопку «Показать всех».'},
+{t:'Фильтр: абитуриенты с баллом не ниже введённого значения, упорядоченные по убыванию балла.'},
+{t:'Вывести название специальности вместо шифра: SQL-запрос с JOIN или поле подстановки через DBLookupComboBox.'},
+{t:'Итоги: количество абитуриентов, средний, минимальный и максимальный балл — по всей таблице и по выбранной в ComboBox специальности.', hint:'SELECT AVG(Ball) AS Sr FROM Abitur WHERE ShifrSpec = :s'},
+{t:'Отдельная форма добавления абитуриента с проверкой полей (ЛР 5) и сохранением через INSERT или Append/Post.'},
+{t:'Экспорт результата текущего запроса в текстовый файл (CSV) для открытия в Excel.'}
+]});
+
+LABS.push({
+id:'k4l8', course:4, num:8, rup:'3.10', title:'Хранение проекта на GitHub',
+short:'Git и GitHub: репозиторий, .gitignore для Delphi, коммиты, отправка на сервер, README, история изменений',
+videos:[yt('Git и GitHub для начинающих урок'), yt('GitHub Desktop как пользоваться'), yt('README.md оформление markdown')],
+docs:[{t:'GitHub Docs — начало работы', u:'https://docs.github.com/ru/get-started'},{t:'Шаблон .gitignore для Delphi (github/gitignore)', u:'https://github.com/github/gitignore/blob/main/Delphi.gitignore'}],
+theory:`
+<p><b>Git</b> — система контроля версий: она запоминает историю изменений проекта и позволяет вернуться к любой сохранённой версии. <b>GitHub</b> — сайт, где хранятся репозитории; там же проект показывают преподавателю и работодателю.</p>
+<h4>Основные понятия</h4>
+<div class="scroll"><table>
+<thead><tr><th>Понятие</th><th>Смысл</th></tr></thead>
+<tbody>
+<tr><td>Репозиторий</td><td>папка проекта вместе с историей изменений</td></tr>
+<tr><td>Коммит (commit)</td><td>сохранённая версия с комментарием: что изменено</td></tr>
+<tr><td>Push / Pull</td><td>отправить коммиты на GitHub / получить изменения с GitHub</td></tr>
+<tr><td>Clone</td><td>скачать репозиторий на другой компьютер</td></tr>
+<tr><td><code>.gitignore</code></td><td>список файлов, которые не нужно хранить</td></tr>
+<tr><td><code>README.md</code></td><td>описание проекта, показывается на странице репозитория</td></tr>
+</tbody></table></div>
+<h4>Команды</h4>
+@@code:git@@
+<h4>Что хранить, а что нет</h4>
+<p>Хранить: <code>.dpr</code>, <code>.dproj</code>, <code>.pas</code>, <code>.dfm</code>, <code>.res</code>, базу-пример, README. Не хранить: <code>.exe</code>, <code>.dcu</code>, папки <code>__history</code>, <code>Win32</code>, <code>Win64</code>, файлы <code>*.~*</code>, <code>*.local</code>, <code>*.identcache</code>.</p>
+@@code:ign@@
+<div class="note"><b>Без командной строки.</b> Те же действия выполняются в программе GitHub Desktop: Add local repository → Commit to main → Push origin.</div>
+`,
+snip:{git:`git init                          # создать репозиторий в папке проекта
+git add .                         # отметить все файлы для коммита
+git commit -m "Первая версия: форма и подключение БД"
+git branch -M main
+git remote add origin https://github.com/<логин>/abitur.git
+git push -u origin main           # отправить на GitHub
+
+git status                        # что изменилось
+git log --oneline                 # история коммитов`, ign:`# .gitignore для проекта Delphi
+*.exe
+*.dcu
+*.~*
+*.local
+*.identcache
+*.stat
+__history/
+__recovery/
+Win32/
+Win64/`},
+examples:[],
+tasks:[
+{t:'Зарегистрироваться на GitHub (или войти), создать репозиторий для программы учёта из ЛР 6–7.'},
+{t:'Создать в папке проекта файл .gitignore по образцу и убедиться командой git status, что exe- и dcu-файлы не попадают в репозиторий.'},
+{t:'Сделать первый коммит и отправить проект на GitHub (git push или GitHub Desktop).'},
+{t:'Внести три изменения в программу (например: поиск, фильтр, отчёт), после каждого делать отдельный коммит с понятным комментарием. Показать историю git log --oneline.'},
+{t:'Написать README.md: название, назначение программы, скриншот главной формы, инструкция по запуску, автор и группа.'},
+{t:'Клонировать репозиторий в другую папку (git clone), открыть проект в Delphi и убедиться, что он собирается и запускается.'}
+]});
+
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'vtgk-delphi-forms-done';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+
+const COURSES = {
+  3: {name: '3 курс · ПМ 08.1', sub: 'Группа 25ИС-1 · 2026–2027 · 72 ч', full: 'ПМ 08.1 «Основы алгоритмизации и программирования» — модуль ПМ 08 «Разработка и отладка программного кода»'},
+  4: {name: '4 курс · ПМ 09.1', sub: 'Группа 24ИС-1 · 2026–2027 · 48 ч', full: 'ПМ 09.1 «Основы алгоритмизации и программирования» — модуль ПМ 09 «Разработка кода программного обеспечения»'}
+};
+
+/* ---------- code highlighting ---------- */
+const KW = new Set(('and array as begin case class const constructor destructor div do downto else end except file finally for function if implementation in inherited interface is ' +
+ 'mod nil not of or private protected public published procedure program property raise record repeat set shl shr string then to try type unit until uses var virtual override abstract while with xor read write ' +
+ 'integer int64 real double char boolean currency true false exit break continue inc dec result self').split(' '));
+function hlLine(src) {
+  const re = /(\{\$[^}]*\})|(\{[^}]*\}?|\(\*.*?\*\)|\/\/.*|#\s.*$)|('(?:[^']|'')*'?)|(\$[0-9A-Fa-f]+|\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+  let out = '', m;
+  while ((m = re.exec(src))) {
+    if (m[1]) out += '<span class="dv">' + esc(m[1]) + '</span>';
+    else if (m[2]) out += '<span class="cm">' + esc(m[2]) + '</span>';
+    else if (m[3]) out += '<span class="s">' + esc(m[3]) + '</span>';
+    else if (m[4]) out += '<span class="nm">' + m[4] + '</span>';
+    else if (m[5]) out += KW.has(m[5].toLowerCase()) ? '<span class="k">' + m[5] + '</span>' : m[5];
+    else out += esc(m[6]);
+  }
+  return out;
+}
+const hl = src => src.split('\n').map(l => '<span class="l">' + (hlLine(l) || ' ') + '</span>').join('');
+let edN = 0;
+function editor(code, name, bug) {
+  const id = 'ed' + (++edN);
+  let fname = name;
+  if (!fname) { const m = code.match(/^\s*(unit|program)\s+(\w+)/i); fname = m ? m[2] + (m[1].toLowerCase() === 'unit' ? '.pas' : '.dpr') : 'Unit1.pas'; }
+  return `<div class="ed"><div class="edbar"><span class="f">${esc(fname)}</span>${bug ? '<span class="bug">⚠ содержит ошибку</span>' : ''}<button class="btn" data-copy="${id}">Копировать</button></div><pre class="code" id="${id}">${hl(code)}</pre></div>`;
+}
+
+/* ---------- Windows form mock-ups ---------- */
+const IMG = {
+  sin: () => { let p = ''; for (let i = 0; i <= 100; i++) { const x = i / 100 * 10 - 5; p += (i ? 'L' : 'M') + (20 + i * 3.6).toFixed(1) + ' ' + (85 - Math.sin(x) * 55).toFixed(1); }
+    return `<svg viewBox="0 0 400 170" preserveAspectRatio="none"><path d="M0 85H400M200 0V170" stroke="#999" stroke-width="1"/><path d="${p}" fill="none" stroke="#1565c0" stroke-width="2.4" class="draw"/><text x="388" y="80" font-size="12">x</text><text x="206" y="13" font-size="12">y</text></svg>`; },
+  bars: () => { const v = [12, 30, 22, 45, 18, 36]; return `<svg viewBox="0 0 400 170" preserveAspectRatio="none">${v.map((n, i) => { const h = n / 45 * 135; return `<rect x="${i * 66 + 10}" y="${165 - h}" width="48" height="${h}" fill="#87ceeb" stroke="#000" class="grow" style="animation-delay:${i * .08}s"/><text x="${i * 66 + 22}" y="${160 - h}" font-size="12">${n}</text>`; }).join('')}</svg>`; },
+  ball: () => `<svg viewBox="0 0 400 170" preserveAspectRatio="none"><circle r="16" fill="#e53935" stroke="#7f0000"><animate attributeName="cx" values="16;384;16" dur="3.1s" repeatCount="indefinite"/><animate attributeName="cy" values="16;154;16" dur="1.9s" repeatCount="indefinite"/></circle></svg>`
+};
+function grid(rows, hdr) {
+  return `<div class="wg"><table>${rows.map((r, i) => `<tr>${r.map((c, j) => {
+    let cls = '', v = c;
+    if ((hdr >= 1 && i === 0) || (hdr === 2 && j === 0)) cls = 'fx';
+    if (v[0] === '*') { cls = 'sel'; v = v.slice(1); } else if (v[0] === '!') { cls = 'neg'; v = v.slice(1); }
+    return `<td class="${cls}">${esc(v)}</td>`;
+  }).join('')}</tr>`).join('')}</table></div>`;
+}
+function formMock(f) {
+  if (!f) return '';
+  let afterBtn = false, hasBtn = f.i.some(x => x[0] === 'b');
+  const out = () => afterBtn ? ' out' : '';
+  const body = f.i.map(it => {
+    const [k, a, b, c] = it;
+    switch (k) {
+      case 'l': return `<div class="wr"><span class="wl">${esc(a)}</span><span class="we${c === 'err' ? ' err' : ''}" data-v="${esc(b)}">${esc(b)}</span></div>`;
+      case 'cmb': return `<div class="wr"><span class="wl">${esc(a)}</span><span class="we cmb">${esc(b)}</span></div>`;
+      case 'b': { const h = `<div class="wb">${it.slice(1).map(x => `<button type="button" class="wbtn" tabindex="-1">${esc(x)}</button>`).join('')}</div>`; afterBtn = true; return h; }
+      case 'r': return `<div class="wres${out()}">${esc(a)}</div>`;
+      case 't': return `<div class="wt">${esc(a)}</div>`;
+      case 'm': return `<div class="wm${out()}">${esc(a.join('\n'))}</div>`;
+      case 'g': return `<div class="${out().trim()}">${grid(a, b)}</div>`;
+      case 'rg': return `<div class="wrg"><b>${esc(a)}</b>${b.map((o, i) => `<div><i class="${i === c ? 'on' : ''}"></i>${esc(o)}</div>`).join('')}</div>`;
+      case 'cb': return `<div class="wcb"><i>${b ? '✓' : ''}</i>${esc(a)}</div>`;
+      case 'img': return `<div class="wimg">${IMG[a] ? IMG[a]() : ''}</div>`;
+      case 'clock': return `<div class="wclock"><b data-clock>12:00:00</b><span data-date></span></div>`;
+      case 'menu': return `<div class="wmenu">${a.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+      case 'nav': return `<div class="wnav">${['|◀', '◀', '▶', '▶|', '+', '−', '✎', '✓', '✕', '↻'].map(x => `<span>${x}</span>`).join('')}</div>`;
+    }
+    return '';
+  }).join('');
+  return `<div class="win${hasBtn ? ' play' : ''}"><div class="tb"><i></i><span>${esc(f.t)}</span><em><u>—</u><u>☐</u><u>✕</u></em></div><div class="body">${body}</div></div>`;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function replay(win) {
+  if (win.dataset.busy) return;
+  win.dataset.busy = 1;
+  const eds = [...win.querySelectorAll('.we[data-v]')], outs = [...win.querySelectorAll('.out')], btn = win.querySelector('.wbtn');
+  eds.forEach(e => e.textContent = '');
+  outs.forEach(o => { o.style.transition = 'none'; o.style.opacity = 0; });
+  await sleep(250);
+  for (const e of eds) {
+    const v = e.dataset.v;
+    for (let i = 1; i <= v.length; i++) { e.textContent = v.slice(0, i); await sleep(55); }
+    await sleep(120);
+  }
+  if (btn) { btn.classList.add('press'); await sleep(180); btn.classList.remove('press'); }
+  outs.forEach((o, i) => { o.style.transition = 'opacity .35s ' + (i * .08) + 's'; o.style.opacity = 1; });
+  await sleep(500);
+  delete win.dataset.busy;
+}
+let io;
+function armForms() {
+  if (io) io.disconnect();
+  const wins = document.querySelectorAll('.win.play');
+  wins.forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'replay'; b.type = 'button';
+    b.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Показать работу формы';
+    b.onclick = () => replay(w);
+    w.after(b);
+    w.querySelector('.wbtn').onclick = () => replay(w);
+  });
+  if (RM || !('IntersectionObserver' in window)) return;
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); replay(e.target); } }), {threshold: .6});
+  wins.forEach(w => io.observe(w));
+}
+setInterval(() => {
+  const now = new Date();
+  document.querySelectorAll('[data-clock]').forEach(c => c.textContent = now.toLocaleTimeString('ru-RU'));
+  document.querySelectorAll('[data-date]').forEach(c => c.textContent = now.toLocaleDateString('ru-RU', {weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'}));
+}, 1000);
+
+/* ---------- helpers ---------- */
+const taskId = (l, i) => l.id + '-t' + (i + 1);
+const labDone = l => l.tasks.filter((t, i) => done.has(taskId(l, i))).length;
+const shortNum = l => l.num ? 'ЛР ' + l.num : 'Повторение';
+const longNum = l => l.num ? 'Лабораторная работа №' + l.num : 'Повторение';
+const ytUrl = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const PLAY = '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>';
+const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>';
+
+function renderNav(cur) {
+  const item = l => { const d = labDone(l), n = l.tasks.length;
+    return `<a href="#${l.id}" class="${cur === l.id ? 'on' : ''}"><span class="n">${esc(shortNum(l).replace('Повторение', 'Повт.'))}</span><span>${esc(l.title)}</span><span class="c ${d === n ? 'full' : ''}">${d}/${n}</span></a>`; };
+  $('#nav').innerHTML = `<a href="#home" class="${cur === 'home' ? 'on' : ''}"><span class="n">⌂</span><span>Главная</span><span></span></a>` +
+    [3, 4].map(c => `<div class="grp"><b>${COURSES[c].name}</b>${COURSES[c].sub}</div>` + LABS.filter(l => l.course === c).map(item).join('')).join('');
+}
+
+function renderHome() {
+  const block = c => {
+    const labs = LABS.filter(l => l.course === c);
+    const all = labs.reduce((s, l) => s + l.tasks.length, 0), got = labs.reduce((s, l) => s + labDone(l), 0);
+    return `<section class="course"><div class="chead"><h2>${COURSES[c].name}</h2><span>${COURSES[c].sub}</span><span class="pct">${got} / ${all} заданий</span></div>
+      <ol class="route">${labs.map((l, i) => { const d = labDone(l), n = l.tasks.length;
+        return `<li class="${d === n ? 'done' : d ? 'part' : ''}" style="animation-delay:${i * 40}ms"><a href="#${l.id}"><span class="rn">${esc(shortNum(l))}</span><span class="rt">${esc(l.title)}</span><span class="bar"><i style="width:${d / n * 100}%"></i></span></a></li>`; }).join('')}</ol></section>`;
+  };
+  const any = done.size > 0;
+  $('#main').innerHTML = `<div class="home">
+    <h1>Основы алгоритмизации и программирования</h1>
+    <p class="lead">Лабораторные работы в Delphi по рабочим учебным программам 3 и 4 курсов. В каждой работе — теория с видеоуроками, разобранные примеры оконных приложений и задания с макетом формы.</p>
+    ${block(3)}${block(4)}
+    <div class="how">
+      <div><h3>1. Теория и видео</h3><p>Синтаксис, свойства компонентов и типичные ошибки по теме. Видеоуроки открываются на YouTube.</p></div>
+      <div><h3>2. Примеры</h3><p>Код обработчиков формы можно скопировать в Delphi. Макет показывает, как выглядит и работает готовая форма.</p></div>
+      <div><h3>3. Задания</h3><p>Создайте форму по макету, решите задачу и отметьте её галочкой — прогресс сохраняется в браузере.</p></div>
+    </div>
+    ${any ? '<div class="reset">Отметки хранятся только на этом компьютере. <button class="btn" id="reset">Сбросить все отметки</button></div>' : ''}
+  </div>`;
+  const r = $('#reset'); if (r) r.onclick = () => { done.clear(); save(); route(); };
+}
+
+function renderLab(l) {
+  const list = LABS.filter(x => x.course === l.course), i = list.indexOf(l), prev = list[i - 1], next = list[i + 1];
+  const d = labDone(l), n = l.tasks.length;
+  const theory = l.theory.replace(/@@code:(\w+)@@/g, (m, k) => editor(l.snip[k], k === 'git' || k === 'ign' ? (k === 'ign' ? '.gitignore' : 'Терминал') : k === 'sql' ? 'SQL' : k === 'unit' ? 'UMyMath.pas' : 'Пример'));
+  const media = (l.videos || []).map(v => `<a href="${ytUrl(v.q)}" target="_blank" rel="noopener"><span class="ic">${PLAY}</span><span>${esc(v.t)}<small>Видеоуроки на YouTube</small></span></a>`).join('') +
+    (l.docs || []).map(v => `<a href="${esc(v.u)}" target="_blank" rel="noopener"><span class="ic doc">${BOOK}</span><span>${esc(v.t)}<small>Документация</small></span></a>`).join('');
+  const exs = l.examples.map((e, k) => `<div class="ex" id="${l.id}-ex${k + 1}"><h3>Пример ${k + 1}. ${esc(e.t)}</h3><p>${esc(e.d)}</p>
+    ${e.form ? `<div class="duo"><div>${editor(e.code)}</div><div><div class="lbl">Форма во время работы</div>${formMock(e.form)}</div></div>` : editor(e.code)}</div>`).join('');
+  const groups = l.groups || [];
+  const tasks = l.tasks.map((t, k) => {
+    const g = groups.find(x => x.from === k);
+    const id = taskId(l, k), on = done.has(id);
+    return (g ? `<h3 class="tgroup">${esc(g.t)}</h3>` : '') + `<div class="task ${on ? 'done' : ''}" id="${id}"><div class="no">${k + 1}</div><div>
+      <p class="tx">${esc(t.t)}${t.level ? `<span class="lvl">${esc(t.level)} уровень</span>` : ''}</p>
+      ${t.code ? editor(t.code, 'Unit1.pas', true) : ''}
+      ${t.form ? '<div class="lbl">Примерный вид формы</div>' + formMock(t.form) : ''}
+      ${t.hint ? `<details class="hint"><summary>Подсказка</summary><div>${esc(t.hint)}</div></details>` : ''}
+      <div class="row"><label class="chk"><input type="checkbox" data-task="${id}" ${on ? 'checked' : ''}>Выполнено</label></div>
+    </div></div>`;
+  }).join('');
+  $('#main').innerHTML = `
+  <div class="labhead"><div class="wrap">
+    <div class="kick"><b>${esc(COURSES[l.course].name)}</b><span>${esc(longNum(l))}</span><span>РУП, тема ${esc(l.rup)}</span></div>
+    <h1>${esc(l.title)}</h1><p>${esc(l.short)}</p>
+    <div class="prog"><span class="bar"><i style="width:${d / n * 100}%"></i></span><span id="pc">Выполнено ${d} из ${n}</span></div>
+    <nav class="tabs"><a href="#${l.id}-theory">Теория</a>${media ? `<a href="#${l.id}-video">Видео</a>` : ''}${l.examples.length ? `<a href="#${l.id}-examples">Примеры</a>` : ''}<a href="#${l.id}-tasks">Задания · ${n}</a></nav>
+  </div></div>
+  <div class="wrap">
+    <section class="part prose" id="${l.id}-theory"><h2>Теоретическая часть</h2>${theory}</section>
+    ${media ? `<section class="part" id="${l.id}-video"><h2>Видео и справка</h2><div class="media">${media}</div></section>` : ''}
+    ${l.examples.length ? `<section class="part" id="${l.id}-examples"><h2>Примеры решения <small>${l.examples.length}</small></h2>${exs}</section>` : ''}
+    <section class="part" id="${l.id}-tasks"><h2>Задания <small>${n}</small></h2>${tasks}</section>
+    <div class="pager">${prev ? `<a href="#${prev.id}"><small>← Назад</small><b>${esc(shortNum(prev))}. ${esc(prev.title)}</b></a>` : ''}${next ? `<a class="nx" href="#${next.id}"><small>Далее →</small><b>${esc(shortNum(next))}. ${esc(next.title)}</b></a>` : ''}</div>
+  </div>`;
+  armForms();
+}
+
+function renderSearch(q) {
+  const ql = q.toLowerCase(), hits = [];
+  const strip = h => h.replace(/@@code:\w+@@/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ');
+  const snip = t => { const p = t.toLowerCase().indexOf(ql); if (p < 0) return null; const a = Math.max(0, p - 60); return (a ? '…' : '') + t.slice(a, p + ql.length + 90) + '…'; };
+  LABS.forEach(l => {
+    const pre = (l.course + ' курс · ') + shortNum(l);
+    if (l.title.toLowerCase().includes(ql)) hits.push({h: '#' + l.id, t: pre + '. ' + l.title, s: l.short});
+    l.tasks.forEach((t, i) => { const s = snip(t.t + ' ' + (t.hint || '') + ' ' + (t.code || '')); if (s) hits.push({h: '#' + taskId(l, i), t: pre + ' · задание ' + (i + 1), s}); });
+    l.examples.forEach((e, i) => { const s = snip(e.t + '. ' + e.d + ' ' + e.code); if (s) hits.push({h: '#' + l.id + '-ex' + (i + 1), t: pre + ' · пример: ' + e.t, s}); });
+    const s = snip(strip(l.theory) + ' ' + Object.values(l.snip || {}).join(' ')); if (s) hits.push({h: '#' + l.id + '-theory', t: pre + ' · теория', s});
+  });
+  const rx = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  $('#main').innerHTML = `<div class="wrap"><section class="part"><h2>Поиск <small>«${esc(q)}» · ${hits.length}</small></h2>
+    ${hits.length ? hits.slice(0, 60).map(r => `<div class="res"><a href="${r.h}">${esc(r.t)}</a><p>${esc(r.s).replace(rx, x => '<mark>' + x + '</mark>')}</p></div>`).join('') : '<p class="empty">Ничего не найдено. Попробуйте «StringGrid», «Timer», «try» или «сортировка».</p>'}
+  </section></div>`;
+}
+
+function enter() { const m = $('#main'); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter'); }
+let curBase = '';
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  const base = h.split('-')[0];
+  const lab = LABS.find(l => l.id === base);
+  $('#app').classList.remove('open');
+  $('#q').value = '';
+  if (lab) {
+    if (curBase !== base || !document.getElementById(base + '-tasks')) { renderNav(lab.id); renderLab(lab); enter(); }
+    curBase = base;
+    const el = h !== base && document.getElementById(h);
+    if (el) el.scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); else window.scrollTo(0, 0);
+  } else { curBase = 'home'; renderNav('home'); renderHome(); enter(); window.scrollTo(0, 0); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const pre = document.getElementById(b.dataset.copy);
+  const text = [...pre.querySelectorAll('.l')].map(x => x.textContent).join('\n');
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Выделено — Ctrl+C'; };
+  try { navigator.clipboard.writeText(text).then(() => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать', 1500); }, sel); } catch (err) { sel(); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-task]');
+  if (!c) return;
+  const id = c.dataset.task;
+  c.checked ? done.add(id) : done.delete(id);
+  save();
+  c.closest('.task').classList.toggle('done', c.checked);
+  const lab = LABS.find(l => l.id === id.split('-')[0]);
+  const d = labDone(lab), n = lab.tasks.length;
+  $('.prog .bar i').style.width = (d / n * 100) + '%';
+  $('#pc').textContent = 'Выполнено ' + d + ' из ' + n;
+  renderNav(lab.id);
+});
+let tmr;
+$('#q').addEventListener('input', e => {
+  clearTimeout(tmr);
+  const q = e.target.value.trim();
+  tmr = setTimeout(() => { if (q.length >= 2) { curBase = ''; renderSearch(q); window.scrollTo(0, 0); } else if (!q) { curBase = ''; route(); } }, 180);
+});
+$('#menu').onclick = () => $('#app').classList.add('open');
+$('#veil').onclick = () => $('#app').classList.remove('open');
+window.addEventListener('hashchange', route);
+route();
+}
+
+</script>
+</body>
+</html>
